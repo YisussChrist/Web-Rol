@@ -192,6 +192,7 @@
         { name: '???', gender: '?', tag: '?', series: '???', meta: '??? — ???', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Sukuna y Sentencia', parents: [
+        
         { name: 'Ryoomen Sukuna', img: 'fotos-poderes/Sukuna.jpg' },
         { name: 'Urtiel', img: 'fotos-poderes/Urtiel.png' }
       ], children: [
@@ -202,7 +203,7 @@
         { name: 'Grimmjow Jaegerjaquez', img: 'fotos-poderes/Grimmjow.png' },
         { name: 'Adalet', img: 'fotos-poderes/Adalet.png' }
       ], children: [
-        { name: 'Lamia Jaegerjaquez', img: "Hijos/Grimmjow y Justicia/Lamia Jearjearquez.jpg", gender: 'F', tag: 'L', series: 'Honkai Star Rail', meta: 'Aeon Aha — Honkai Star Rail', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Lamia Jaegerjaquez', img: "Hijos/Grimmjow y Justicia/Lamia Jearjearquez.png", gender: 'F', tag: 'L', series: 'Honkai Star Rail', meta: 'Aeon Aha — Honkai Star Rail', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Juri y Vega', parents: [
         { name: 'Juri Han', img: 'fotos-poderes/Juri Han.jpg' },

@@ -10,6 +10,7 @@
   const frame = $('siteFrame');
   const audio = $('globalAudio');
   const nodes = {
+    resourceNotice: $('resourceNotice'),
     loading: $('pageLoading'), bar: $('resonanceBar'), home: $('homeButton'), openResonance: $('openResonance'),
     sourcePickerButton: $('sourcePickerButton'), sourcePicker: $('sourcePicker'), sourcePickerList: $('sourcePickerList'),
     sourcePickerCurrent: $('sourcePickerCurrent'), closeSourcePicker: $('closeSourcePicker'),
@@ -542,6 +543,83 @@
     icon.href = new URL(isResonance ? 'OST/favicon.svg' : sectionIcons[page] || 'logo.png', baseURL).href;
   }
 
+  let cancelFrameReady = () => {};
+  let cancelResourceWatch = () => {};
+  const preparedDocuments = new WeakSet();
+
+  function watchFrameReady(previousDocument, targetURL) {
+    let observedDocument = null;
+    let cancelled = false;
+    const ready = () => {
+      if (cancelled || frame.contentDocument !== observedDocument) return;
+      cancel();
+      finishFrameLoad();
+    };
+    const timer = window.setInterval(() => {
+      try {
+        const doc = frame.contentDocument;
+        // Navigation initially keeps the old document (including on retry).
+        if (!doc || doc === previousDocument || doc.URL !== targetURL) return;
+        if (doc !== observedDocument) {
+          observedDocument?.removeEventListener('DOMContentLoaded', ready);
+          observedDocument = doc;
+          doc.addEventListener('DOMContentLoaded', ready, { once: true });
+        }
+        // DOMContentLoaded may already have fired before this check. Unlike
+        // `load`, it doesn't wait for images and other nonessential resources.
+        const navigation = frame.contentWindow.performance.getEntriesByType('navigation')[0];
+        if (doc.readyState === 'complete' || navigation?.domContentLoadedEventEnd > 0) ready();
+      } catch { /* file:// and external pages retain the iframe load fallback. */ }
+    }, 100);
+    function cancel() {
+      cancelled = true;
+      window.clearInterval(timer);
+      observedDocument?.removeEventListener('DOMContentLoaded', ready);
+    }
+    return cancel;
+  }
+
+  function watchSlowResources(doc) {
+    const pendingSince = new Map();
+    const started = Date.now();
+    const notice = nodes.resourceNotice;
+    function check() {
+      try {
+        if (frame.contentDocument !== doc) { cancel(); return; }
+      } catch { cancel(); return; }
+      const now = Date.now();
+      const pending = new Set();
+      for (const img of doc.images) {
+        if (img.complete || !(img.currentSrc || img.getAttribute('src') || img.getAttribute('srcset'))) continue;
+        // Lazy images outside the viewport haven't necessarily been requested.
+        if (img.loading === 'lazy') {
+          const rect = img.getBoundingClientRect();
+          if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= frame.clientHeight || rect.right <= 0 || rect.left >= frame.clientWidth) continue;
+        }
+        pending.add(img);
+        const source = img.currentSrc || img.getAttribute('src') || img.getAttribute('srcset');
+        if (pendingSince.get(img)?.source !== source) pendingSince.set(img, { source, time: now });
+      }
+      for (const img of pendingSince.keys()) if (!pending.has(img)) pendingSince.delete(img);
+      const slowImages = [...pendingSince.values()].some(item => now - item.time >= 8000);
+      const slowResources = doc.readyState !== 'complete' && now - started >= 8000;
+      const message = slowImages
+        ? 'Las imágenes están tardando en cargar. Puedes seguir usando la página mientras se descargan.'
+        : slowResources ? 'Algunos recursos están tardando en cargar. Puedes seguir usando la página.' : '';
+      if (notice.textContent !== message) notice.textContent = message;
+      notice.hidden = !message;
+    }
+    const timer = window.setInterval(check, 1000);
+    function cancel() {
+      window.clearInterval(timer);
+      pendingSince.clear();
+      notice.hidden = true;
+      notice.textContent = '';
+    }
+    check();
+    return cancel;
+  }
+
   function loadRoute(route, replace = false) {
     route = cleanRoute(route);
     updateRouteIcon(route);
@@ -550,6 +628,9 @@
     if (replace) history.replaceState(null, '', hash);
     else if (location.hash !== hash) history.pushState(null, '', hash);
     if (state.route === route && frame.src) return;
+    cancelFrameReady();
+    cancelResourceWatch();
+    const previousDocument = frame.contentDocument;
     state.route = route;
     clearTimeout(loadWarningTimer);
     nodes.loading.classList.remove('done', 'slow', 'diagnostic-preview');
@@ -563,6 +644,7 @@
       addDiagnostic('warning', 'Carga más lenta de lo normal', `La ruta ${route} lleva más de 8 segundos cargando. Puede ser la conexión o GitHub.`, false);
     }, 8000);
     frame.src = new URL(route, baseURL).href;
+    cancelFrameReady = watchFrameReady(previousDocument, frame.src);
   }
 
   function relativeRoute(url) {
@@ -590,11 +672,18 @@
     }, true);
   }
 
-  frame.addEventListener('load', () => {
+  function finishFrameLoad() {
+    cancelFrameReady();
     clearTimeout(loadWarningTimer);
     nodes.loading.classList.add('done');
+    nodes.loading.classList.remove('slow');
+    nodes.loadingHelp.hidden = true;
     try {
       const childDocument = frame.contentDocument;
+      if (!childDocument || preparedDocuments.has(childDocument)) return;
+      preparedDocuments.add(childDocument);
+      cancelResourceWatch();
+      cancelResourceWatch = watchSlowResources(childDocument);
       installFrameDiagnostics(frame.contentWindow, childDocument);
       const childURL = new URL(frame.contentWindow.location.href);
       const route = relativeRoute(childURL);
@@ -614,7 +703,8 @@
     } catch (error) {
       renderPlayer();
     }
-  });
+  }
+  frame.addEventListener('load', finishFrameLoad);
 
   window.addEventListener('message', event => {
     if (event.source !== frame.contentWindow || event.data?.type !== 'rp-shell-navigate') return;
