@@ -1,6 +1,7 @@
 DiscordWebBot/.env
 DiscordWebBot/node_modules/
 DiscordWebBot/.bot-state.json
+DiscordWebBot/.narrador/
 _site/
 __pycache__/
 

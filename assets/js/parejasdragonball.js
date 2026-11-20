@@ -38,7 +38,7 @@
         { name: 'Exusiai', img: 'fotos-poderes/Exusiai.jpg' }
       ], children: [
         { name: 'Kiriya Azkaban', img: 'Hijos/Alma y Exusiai/Kiriya Azkaban.jpg', gender: 'F', tag: 'Y', series: "Goddess' Dorm", meta: "Kiriya Sensho — Dorm Mother of the Goddess' Dorm", link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Liva Azkaban', img: 'Hijos/Alma y Exusiai/Liva Azkaban.jpg', gender: 'M', tag: 'S', series: "D-Gray Man", meta: "Liva Bookman — D-Gray Man", link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Liva Azkaban', img: 'Hijos/Alma y Exusiai/Liva Azkaban.jpg', gender: 'M', tag: 'S', series: "D-Gray Man", meta: "Liva Bookman — D-Gray Man", link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: "Kayama Azkaban", img: 'Hijos/Alma y Exusiai/Kayama Azkaban.jpg', gender: 'F', tag: 'L', series: "Blue Archive", meta: "Kayama Reijo — Blue Archive", link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Lancelot y Tokishikko', parents: [
@@ -47,14 +47,14 @@
       ], children: [
         { name: 'Kabane Tsukue', img: "Hijos/Lancelot y Tokishikko/Kabane Tsukue.jpg", gender: 'M', tag: 'S', series: 'Kemono Jihen', meta: 'Kabane Kusaka — Kemono Jihen', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Ellen Tsukue', img: "Hijos/Lancelot y Tokishikko/Ellen Tsukue.jpg",gender: 'F', tag: 'Y', series: 'Zenless Zone Zero', meta: 'Ellen Joe - Zenless Zone Zero', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Lumine Tsukue', img: "Hijos/Lancelot y Tokishikko/Lumine Tsukue.jpg",gender: 'F', tag: 'Y', series: 'Genshin Impact', meta: 'Lumine - Genshin Impact', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Lumine Tsukue', img: "Hijos/Lancelot y Tokishikko/Lumine Tsukue.jpg",gender: 'F', tag: 'Y', series: 'Genshin Impact', meta: 'Lumine - Genshin Impact', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Law y Gogo', parents: [
         { name: 'Law Vireon', img: 'fotos-poderes/Law Vireon.jpg' },
         { name: 'Gogo Karashina', img: 'fotos-poderes/Gogo Karashina.jpg' }
       ], children: [
         { name: 'Fujimaru Vireon', img: 'Hijos/Law y Gogo/Fujimaru Vireon.jpg', gender: 'M', tag: 'L', series: 'Fate', meta: 'Fujimaru Ritsuka — Fate', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Sakura Vireon', img: 'Hijos/Law y Gogo/Sakura Vireon.png', gender: 'F', tag: 'S', series: 'Street Fighter', meta: 'Sakura — Street Fighter', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Sakura Vireon', img: 'Hijos/Law y Gogo/Sakura Vireon.png', gender: 'F', tag: 'S', series: 'Street Fighter', meta: 'Sakura — Street Fighter', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
       ]},
       { family: 'Skadi y Beelzebub', parents: [
         { name: 'Skadi Dragenfelt', img: 'fotos-poderes/Skadi Dragenfelt.jpg' },
@@ -68,7 +68,7 @@
       ], children: [
         { name: 'Hermes Kane', img: "Hijos/Ares y Tao/Hermes Kane.jpg", gender: 'M', tag: 'S', series: 'The Yozakura Family', meta: 'Sui Aoi — The Yozakura Family', link: '#', born: true , age: '5', role: '', personality: '', powers: 'Saiyan', notes: ''},
         { name: 'Thalia Kane', img: "Hijos/Ares y Tao/Thalia Kane.webp", gender: 'F', tag: 'Y', series: 'The Academy’s Sashimi Sword Master', meta: 'Medea Poison — The Academy’s Sashimi Sword Master', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Hestia Kane', img: "Hijos/Ares y Tao/Hestia Kane.jpg", gender: 'F', tag: 'Y', series: 'Someone Stop Her!', meta: 'Yoonda Cha — Someone Stop Her!', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Hestia Kane', img: "Hijos/Ares y Tao/Hestia Kane.jpg", gender: 'F', tag: 'Y', series: 'Someone Stop Her!', meta: 'Yoonda Cha — Someone Stop Her!', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'David y Kurumi', parents: [
         { name: 'David Martínez', img: 'fotos-poderes/David Martinez.jpg' },
@@ -98,7 +98,7 @@
       ], children: [
         { name: 'Utena Vileborne', img: "Hijos/Add y Albedo/Utena Vileborne.jpg", gender: 'F', tag: 'S', series: 'Mahou Shoujo ni Akogarete', meta: 'Utena Hiiragi — Mahou Shoujo ni Akogarete', link: '#', born: true , age: '5 años', role: '', personality: '', powers: '', notes: ''},
         { name: 'Astharot Vileborne', img: "Hijos/Add y Albedo/Astharot Vileborne.png", gender: 'F', tag: 'Y', series: 'A Barbarian Adventure in a Fantasy World', meta: 'Astaroth - A Barbarian Adventure in a Fantasy World', born: true, link: '#' , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: "Lilith Vileborne", img: "Hijos/Add y Albedo/Lilith Vileborne.jpg", gender: 'F', tag: 'S', series: 'Rememento: White Shadows', meta: 'Alcyone — Rememento: White Shadows', link: '#' , age: '', role: '', personality: '', powers: '', notes: '', born: false },
+        { name: "Lilith Vileborne", img: "Hijos/Add y Albedo/Lilith Vileborne.jpg", gender: 'F', tag: 'S', series: 'Rememento: White Shadows', meta: 'Alcyone — Rememento: White Shadows', link: '#' , age: '', role: '', personality: '', powers: '', notes: '', born: true },
         { name: "Hela Vileborne", img: "Hijos/Add y Albedo/Hela Vileborne.png", gender: 'F', tag: 'Y', series: 'I Obtained a Mythic Item', meta: 'Hela — I Obtained a Mythic Item', link: '#' , age: '', role: '', personality: '', powers: '', notes: '', born: false }
       ]},
       { family: 'Nara y Khrome', parents: [
@@ -107,7 +107,7 @@
       ], children: [
         { name: 'Ibuki Ryugu', img: "Hijos/Khrome y Nara/Ibuki Ryugu.jpg", gender: 'F', tag: 'L', series: 'Fate', meta: 'Ibuki-douji — Fate', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Lapis Ryugu', img: "Hijos/Khrome y Nara/Lapis Ryugu.png", gender: 'F', tag: 'Y', series: 'OC', meta: 'Original Character', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Chronoa Ryugu', img: "Hijos/Khrome y Nara/Chronoa Ryugu.jpg", gender: 'F', tag: 'Y', series: 'Dragon Ball Heroes', meta: 'Chronoa - Dragon Ball Heroes', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Chronoa Ryugu', img: "Hijos/Khrome y Nara/Chronoa Ryugu.jpg", gender: 'F', tag: 'Y', series: 'Dragon Ball Heroes', meta: 'Chronoa - Dragon Ball Heroes', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
       ]},
       { family: 'Plasma y Magilou', parents: [
         { name: 'Killua Zaoldyeck', img: 'fotos-poderes/Plasma.jpg' },
@@ -119,14 +119,14 @@
         { name: 'Scar', img: 'fotos-poderes/Scar.jpg' },
         { name: 'W', img: 'fotos-poderes/W.jpg' }
       ], children: [
-        { name: 'Myouri KalZen', img:"Hijos/Scar y W/Myouri Kal'Zen.jpg", gender: 'M', tag: 'L', series: 'Medaka Box', meta: 'Myouri Unzen — Medaka Box', link: '#' , born: false, age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Myouri KalZen', img:"Hijos/Scar y W/Myouri Kal'Zen.jpg", gender: 'M', tag: 'L', series: 'Medaka Box', meta: 'Myouri Unzen — Medaka Box', link: '#' , born: true, age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Simon y Ryuko', parents: [
         { name: 'Simon Drayton', img: 'fotos-poderes/Simon Drayton.jpg' },
         { name: 'Ryuko Matoi', img: 'fotos-poderes/Ryuko Matoi.jpg' }
       ], children: [
         { name: 'Shiki Drayton', img: 'Hijos/Simon y Ryuko/Shiki Drayton.png', gender: 'M', tag: 'S', series: 'Edens Zero', meta: 'Shiki Granbell — Edens Zero', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Kanade Drayton', img: 'Hijos/Simon y Ryuko/Kanade Drayton.jpg', gender: 'F', tag: 'L', series: 'Symphogear', meta: 'Kadane Amou — Symphogear', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Kanade Drayton', img: 'Hijos/Simon y Ryuko/Kanade Drayton.jpg', gender: 'F', tag: 'L', series: 'Symphogear', meta: 'Kadane Amou — Symphogear', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Kayama Drayton', img: 'Hijos/Simon y Ryuko/Kayama Drayton.png', gender: 'F', tag: 'L', series: 'My Hero Academia', meta: 'Midnight — My Hero Academia', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Kael y Jibril', parents: [
@@ -146,7 +146,8 @@
         { name: 'Gilthunder Rainford', img: 'fotos-poderes/Gilthunder.jpg' },
         { name: 'Undyne', img: 'fotos-poderes/Undyne.png' }
       ], children: [
-        { name: 'Sirius Rainford', img: "Hijos/Gilthunder y Undyne/Sirius Rainford.jpg", gender: 'F', tag: 'Y', series: 'Boku no Hero', meta: 'Sirius — Boku no Hero', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Sirius Rainford', img: "Hijos/Gilthunder y Undyne/Sirius Rainford.jpg", gender: 'F', tag: 'Y', series: 'Boku no Hero', meta: 'Sirius — Boku no Hero', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Kirai Rainford', img: "Hijos/Gilthunder y Undyne/Kirai Rainford.jpg", gender: 'M', tag: 'S', series: 'Omori', meta: 'Space Boyfriend — Omori', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Billy y Frostleaf', parents: [
         { name: 'Billy Kid', img: 'fotos-poderes/Billy Kid.jpg' },
@@ -174,14 +175,14 @@
       ], children: [
         { name: 'Fohl Tengen', img: "Hijos/Uzui y Feixiao/Fohl Tengen.jpg", gender: 'M', tag: 'L', series: 'The Rising of the Shield Hero', meta: 'Fohl Fayon — The Rising of the Shield Hero', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Cipher Tengen', img: "Hijos/Uzui y Feixiao/Cipher Tengen.jpg", gender: 'F', tag: 'Y', series: 'Honkai Star Rail', meta: 'Cipher — Honkai Star Rail', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Yachiyo Tengen', img: "Hijos/Uzui y Feixiao/Yachiya Tengen.jpg", gender: 'F', tag: 'L', series: 'Cosmic Princess Kaguya!', meta: 'Yachiyo Runami — Cosmic Princess Kaguya!', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Yachiyo Tengen', img: "Hijos/Uzui y Feixiao/Yachiya Tengen.jpg", gender: 'F', tag: 'L', series: 'Cosmic Princess Kaguya!', meta: 'Yachiyo Runami — Cosmic Princess Kaguya!', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Jin y Freyja', parents: [
         { name: 'Jin Mori', img: 'fotos-poderes/Jin Mori.jpg' },
         { name: 'Freyja Kane', img: 'fotos-poderes/Freyja Kane.jpg' }
       ], children: [
         { name: 'Hera Mori', img: "Hijos/Jin y Freyja/Hera Mori.png", gender: 'F', tag: 'Y', series: 'Alchemy Star', meta: 'Regina — Alchemy Stars', link: '#' , age: '', role: '', personality: '', powers: '', notes: '', born: false },
-        { name: "Eris Kane", img: "Hijos/Jin y Freyja/Eris Kane.jpg", gender: 'F', tag: 'Y', series: 'Mushoku Tensei', meta: 'Eris Boreas Greyrat — Mushoku Tensei', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: "Eris Kane", img: "Hijos/Jin y Freyja/Eris Kane.jpg", gender: 'F', tag: 'Y', series: 'Mushoku Tensei', meta: 'Eris Boreas Greyrat — Mushoku Tensei', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Neith Mori', img: "Hijos/Jin y Freyja/Neith Mori.jpg", gender: 'F', tag: 'L', series: 'The Rising Of The Shield Hero', meta: 'Malty Melromac — The Rising Of The Shield Hero', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
 
       ]},
@@ -197,19 +198,19 @@
         { name: 'Urtiel', img: 'fotos-poderes/Urtiel.png' }
       ], children: [
         { name: 'Lilith Sukuna', img:'Hijos/Sukuna y Sentencia/Lilith Sukuna.jpg',gender: 'F', tag: 'Y', series: 'Path to Nowhere', meta: 'Ninety-Nine — Path to Nowhere', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Heine Sukuna', img:'Hijos/Sukuna y Sentencia/Heine Sukuna.png', gender: 'F', tag: 'S', series: 'Sentouin, Hakenshimasu!', meta: 'Heine — Sentouin, Hakenshimasu!', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Heine Sukuna', img:'Hijos/Sukuna y Sentencia/Heine Sukuna.png', gender: 'F', tag: 'S', series: 'Sentouin, Hakenshimasu!', meta: 'Heine — Sentouin, Hakenshimasu!', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Grimmjow y Justicia', parents: [
         { name: 'Grimmjow Jaegerjaquez', img: 'fotos-poderes/Grimmjow.png' },
         { name: 'Adalet', img: 'fotos-poderes/Adalet.png' }
       ], children: [
-        { name: 'Lamia Jaegerjaquez', img: "Hijos/Grimmjow y Justicia/Lamia Jearjearquez.png", gender: 'F', tag: 'L', series: 'Honkai Star Rail', meta: 'Aeon Aha — Honkai Star Rail', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Lamia Jaegerjaquez', img: "Hijos/Grimmjow y Justicia/Lamia Jearjearquez.png", gender: 'F', tag: 'L', series: 'Honkai Star Rail', meta: 'Aeon Aha — Honkai Star Rail', born: true, link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Juri y Vega', parents: [
         { name: 'Juri Han', img: 'fotos-poderes/Juri Han.jpg' },
         { name: 'Hugo Vega', img: 'fotos-poderes/Hugo Vega.png' }
       ], children: [
-        { name: 'Homare Vega', img: "Hijos/Vega y Juri/Homare Vega.jpg", gender: 'F', tag: 'L', series: 'Mato Seihei no Slave', meta: 'Homare Azuma — Mato Seihei no Slave', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Homare Vega', img: "Hijos/Vega y Juri/Homare Vega.jpg", gender: 'F', tag: 'L', series: 'Mato Seihei no Slave', meta: 'Homare Azuma — Mato Seihei no Slave', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Tier y Rokurou', parents: [
         { name: 'Tier Harribel', img: 'fotos-poderes/Tier Harribel.jpg' },
@@ -230,7 +231,7 @@
       ], children: [
         { name: 'Adelaide Grinberryall', mother: 'Eula Lawrence', img: 'Hijos/Yuno y Eula/Adelaide Grinberryal.png', born:true, gender: 'F', tag: 'Y', series: 'Conquering the Academy with Just a Sashimi Knife', meta: 'Abel von Nibelung — Conquering the Academy with Just a Sashimi Knife', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Charlotte Grinberryall', mother: 'Roxy Migurdia', img: 'Hijos/Yuno y Eula/Charlotte Grynberryall.jpg', born:true, gender: 'F', tag: 'Y', series: 'Kanteiskill', meta: 'Charlotte - Kanteiskill', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Cecilia Grinberryall', mother: 'Eula Lawrence', img: 'Hijos/Yuno y Eula/Cecilia Grinberryal.png', born:false, gender: 'F', tag: 'Y', series: 'There was a Cute Girl in the Heros Party so I tried to confessing to her', meta: 'Cecilia Aquarain - There was a Cute Girl in the Heros Party so I tried to confessing to her', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Cecilia Grinberryall', mother: 'Eula Lawrence', img: 'Hijos/Yuno y Eula/Cecilia Grinberryal.png', born:true, gender: 'F', tag: 'Y', series: 'There was a Cute Girl in the Heros Party so I tried to confessing to her', meta: 'Cecilia Aquarain - There was a Cute Girl in the Heros Party so I tried to confessing to her', link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
 
       ]},
       { family: 'Toga, Toru y Hitoshi', parents: [
@@ -248,15 +249,15 @@
         { name: 'Akeno Himejima', relation: 'mother', img: 'fotos-poderes/Akeno Himejima.jpg' }
       ], children: [
         { name: 'Millicas Shochiku', mother: 'Rias Gremory', img: "Hijos/Zenos y cñia/Rias/Millica Shochiku.png", gender: 'M', tag: 'S', series: 'Highschool DxD', meta: 'Millicas Gremory — Highschool DxD — [Rias Gremory]', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Ming Shochiku', mother: 'Akeno Himejima', img: "Hijos/Zenos y cñia/Akeno/Ming Shochiku.jpg", gender: 'F', tag: '', series: 'Strinova', meta: 'Ming — Strinova', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Iori Shochiku', mother: 'Akeno Himejima', img: "Hijos/Zenos y cñia/Akeno/Iori Shochiku.jpg", gender: 'F', tag: '', series: 'Jujutsu Kaisen', meta: 'Iori — Jujutsu Kaisen', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Ming Shochiku', mother: 'Akeno Himejima', img: "Hijos/Zenos y cñia/Akeno/Ming Shochiku.jpg", gender: 'F', tag: '', series: 'Strinova', meta: 'Ming — Strinova', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Iori Shochiku', mother: 'Akeno Himejima', img: "Hijos/Zenos y cñia/Akeno/Iori Shochiku.jpg", gender: 'F', tag: '', series: 'Jujutsu Kaisen', meta: 'Iori — Jujutsu Kaisen', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Shoto y Mina', parents: [
         { name: 'Shoto Todoroki', img: 'fotos-poderes/Todoroki.jpg' }, //* Devuélveme a mi puta novia *//
         { name: 'Mina Ashido', img: 'fotos-poderes/Mina Ashido.jpg' }
       ], children: [
         { name: 'Tōshirō Todoroki', img: "Hijos/Shoto y Mina/Tōshirō Todoroki.jpg", gender: 'M', tag: 'L', series: 'Bleach', meta: 'Tōshirō Hitsugaya — Bleach', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Uta Todoroki', img: "Hijos/Shoto y Mina/Uta Todoroki.jpg", gender: 'F', tag: 'L', series: 'One Piece', meta: 'Uta — One Piece', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Uta Todoroki', img: "Hijos/Shoto y Mina/Uta Todoroki.jpg", gender: 'F', tag: 'L', series: 'One Piece', meta: 'Uta — One Piece', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Tao Todoroki', img: "Hijos/Shoto y Mina/Tao Todoroki.jpg", gender: 'F', tag: 'S', series: 'Jigokuraku', meta: 'Tao — Jigokuraku', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Takako Todoroki', img: "Hijos/Shoto y Mina/Takako Todoroki.jpg", gender: 'F', tag: 'L', series: 'Jujutsu Kaisen', meta: 'Takako — Jujutsu Kaisen', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
@@ -265,14 +266,14 @@
         { name: 'Baiken Tatakai', img: 'fotos-poderes/Baiken.jpg' }
       ], children: [
         { name: 'Reid Magami', img: "Hijos/Keigo y Baiken/Reid Magami.jpg", gender: 'M', tag: 'Y', series: 'RE:Zero', meta: 'Reid Astrea — RE:Zero', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Hinako Magami', img: "Hijos/Keigo y Baiken/Hinako Magami.png", gender: 'F', tag: 'L', series: 'Mission Yozakura Family', meta: 'Rin Fudou — Mission Yozakura Family', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
+        { name: 'Hinako Magami', img: "Hijos/Keigo y Baiken/Hinako Magami.png", gender: 'F', tag: 'L', series: 'Mission Yozakura Family', meta: 'Rin Fudou — Mission Yozakura Family', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
       ]},
       { family: 'Garou y Kuroka', parents: [
         { name: 'Garou Silverfang', img: 'fotos-poderes/Garou.jpg' },
         { name: 'Kuroka Toujou', img: 'fotos-poderes/Kuroka Toujou.jpg' }
       ], children: [
         { name: 'Wolf Silverfang', img: "Hijos/Garou y Kuroka/Wolf Silverfang.webp", gender: 'M', tag: 'S', series: 'Witch Watch', meta: 'Wolf — Witch Watch', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
-        { name: 'Nezumii Silverfang', img: "Hijos/Garou y Kuroka/Lisiá.jpg", gender: 'F', tag: 'L', series: 'Rememento: White Shadow', meta: 'Li Xiang — Rememento: White Shadow', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Nezumii Silverfang', img: "Hijos/Garou y Kuroka/Lisiá.jpg", gender: 'F', tag: 'L', series: 'Rememento: White Shadow', meta: 'Li Xiang — Rememento: White Shadow', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         { name: 'Zen Silerfang', img: "Hijos/Garou y Kuroka/Zen Silverfang.jpg", gender: 'M', tag: 'L', series: 'Blood Lad', meta: 'Wolf — Blood Lad', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''} //* 💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀💀 Deadpool — Deadpool', link: '#' }
       ]},
       { family: 'Akira, Mereoleona y Derieri', parents: [
@@ -281,14 +282,14 @@
         { name: 'Derieri Sukuna', relation: 'mother', img: "fotos-poderes/Derieri.jpg"},
       ], children: [
         { name: 'Leo Mikado', mother: 'Mereoleona Vermillion', img: "Hijos/Akira y cñia/Mereoleona/Leo Mikado.jpg", gender: 'M', tag: 'L', series: 'Black Clover', meta: 'Leopold Vermillion - Black Clover', link: '#', born: true , age: '2 años', role: 'Guerrero', personality: 'Soberbio y aguerrido', powers: 'Fuego', notes: ''},
-        { name: 'Evanescencia Mikado', mother: 'Mereoleona Vermillion', img: "Hijos/Akira y cñia/Derieri/Evanescencia Mikado.jpg", gender: 'F', tag: 'Y', series: 'The Demon King’s Channel', meta: 'Evanescencia - The Demon King’s Channel', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''},
+        { name: 'Evanescencia Mikado', mother: 'Mereoleona Vermillion', img: "Hijos/Akira y cñia/Derieri/Evanescencia Mikado.jpg", gender: 'F', tag: 'Y', series: 'The Demon King’s Channel', meta: 'Evanescencia - The Demon King’s Channel', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''},
         ]},
       { family: 'Arthur y Momo', parents: [
         { name: 'Arthur Boyle', img: 'fotos-poderes/Arthur Boyle.jpg' },
         { name: 'Momo Yaoyorozu', img: 'fotos-poderes/Momo Yaoyorozu.png' }
       ], children: [
         { name: 'Mei Boyle', img: "Hijos/Arthur y Momo/Mei Boyle.png", gender: 'F', tag: 'Y', series: 'Kinosaki Mei', meta: 'Kinosaki Mei — Marriagetoxin', link: '#' , age: '', role: '', personality: '', powers: '', notes: '', born: true},
-        { name: 'Kukaku Boyle', img: "Hijos/Arthur y Momo/Kukaku Boyle.jpg", gender: 'F', tag: 'L', series: 'Bleach', meta: 'Kukaku Shiba — Bleach', link: '#' , age: '', role: '', personality: '', powers: '', notes: '', born: false}
+        { name: 'Kukaku Boyle', img: "Hijos/Arthur y Momo/Kukaku Boyle.jpg", gender: 'F', tag: 'L', series: 'Bleach', meta: 'Kukaku Shiba — Bleach', link: '#' , age: '', role: '', personality: '', powers: '', notes: '', born: true}
       ]},
       { family: 'Kaedehara y Shiva', parents: [
         { name: 'Kaedehara Kazuha', img: 'fotos-poderes/Kazuha.jpg' },
@@ -303,8 +304,15 @@
         { name: 'Sharrkhan Magi', img: 'fotos-poderes/Sharrkhan.jpg' },
         { name: 'Maki Zenin', img: 'fotos-poderes/Maki Zenin.png' }
       ], children: [
-        { name: 'Sui-Feng Magi', img: "Hijos/Sharrkhan y Maki/Sui-Feng Magi.jpg", gender: 'F', tag: 'L', series: 'Bleach', meta: 'Soi Fon — Bleach', link: '#', born: false , age: '', role: '', personality: '', powers: '', notes: ''}
-      ]}
+        { name: 'Sui-Feng Magi', img: "Hijos/Sharrkhan y Maki/Sui-Feng Magi.jpg", gender: 'F', tag: 'L', series: 'Bleach', meta: 'Soi Fon — Bleach', link: '#', born: true , age: '', role: '', personality: '', powers: '', notes: ''}
+      ]},
+      { family: 'Takiishi y Moe', parents: [
+        { name: 'Takiishi Chika', img: 'fotos-poderes/Takiishi.png' },
+        { name: 'Moe Kamiji', img: 'fotos-poderes/Moe Kamiji.jpg' }
+      ], children: [
+        { name: 'Dahlia Chika', img:'Hijos/Takiishi y Moe/Dahlia Chika.jpg', gender: 'F', tag: 'Y', series: 'Dahlia in Bloom Memmeln Zenshu', meta: 'Dahlia Rossetti - Dahlia in Bloom Memmeln Zenshu', born: true, link: '#' , age: '', role: '', personality: '', powers: '', notes: ''}
+      ]
+      }
     ];
 
     const familiesEl = document.getElementById('families');

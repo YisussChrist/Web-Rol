@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { comandoPurge } = require("./purge");
+const { comandoNarrador } = require("./narrador");
 const { execSync } = require("child_process");
 
 require("dotenv").config();
@@ -44,6 +45,7 @@ const CONFIG_AVISOS = {
 
 const COMANDOS = new Map([
     ["purge", { nombre: "purge", aliases: [] }],
+    ["narrador", { nombre: "narrador", aliases: [] }],
     ["help", { nombre: "help", aliases: ["ayuda"] }],
     ["cumples", { nombre: "cumples", aliases: [] }],
     ["proximoscumples", { nombre: "proximoscumples", aliases: [] }],
@@ -710,6 +712,7 @@ function crearPaginaAyuda(indice) {
             descripcion: "Comandos para resolver enfrentamientos, formar equipos y organizar torneos.",
             campos: [
                 ["Duelo", "`-duelo Alma, Tao, Freyja`\nElige un ganador al azar."],
+                ["Narrador", "`-narrador` muestra cómo elegir los canales de rol.\n`-narrador Tres años después` publica el texto con el nombre y el avatar del Narrador."],
                 ["Supertécnicas", "`-st Ren 4, Mavuika eg`\nConsulta `-helpst` para ver grados y modificadores."],
                 ["Torneos", "`-torneo 2 Raimon, Zeus, Royal, Alius`\n`-brackets Raimon, Zeus, Royal, Alius`"],
                 ["Equipos y azar", "`-equipos Ren, Jeanne | Alma, Tao, Freyja, Goku`\n`-dado`, `-d6`, `-d20`, `-d100` · `-reroll`"],
@@ -972,6 +975,14 @@ client.on("messageCreate", async (message) => {
 
     const contenido = message.content.trim();
     const solicitud = interpretarComando(contenido);
+
+    if (solicitud?.nombre === "narrador") {
+        return comandoNarrador(message, solicitud.argumentos).catch(error => {
+            console.error("Error en narrador:", error.code || error.name);
+            return message.reply("No he podido completar el comando de Narrador. Comprueba mis permisos y el almacenamiento del bot.")
+                .catch(() => {});
+        });
+    }
 
     if (solicitud?.nombre === "purge") {
         return comandoPurge(message, solicitud.argumentos)
