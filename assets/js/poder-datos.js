@@ -25,7 +25,7 @@
                 {
             name: "Overclocking",
             strength: "4.250.000.000",
-            photo: "fotos-poderes/Transformaciones/9S/overclocking.png"
+            photo: "fotos-poderes/Transformaciones/9S/Overclocking.png"
         }
     ]
     },
@@ -1025,7 +1025,7 @@
       {
         name: "Zeref Dragneel",
         strength: "75.000.000",
-        photo: "../Hijos Inazuma/pjs/Zeref Dragneel.webp"
+        photo: "Hijos Inazuma/pjs/Zeref Dragneel.webp"
       },
       {
         name: "Pandora Valzareth",
@@ -1407,6 +1407,7 @@
       
 ];
 
+if (typeof module !== "undefined" && module.exports) module.exports = characters;
 
 function initialsFromName(name) {
   const clean = (name || '').trim().split(/\s+/).filter(Boolean);

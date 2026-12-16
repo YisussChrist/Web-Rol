@@ -14,9 +14,10 @@ import {
 } from "./cards.js";
 import { addPlayer, applyAction, createRoom, publicView } from "./engine.js";
 import { SERVER_URL } from "./config.js";
+import { SIGNINGS } from "./fichajes.js";
+import { COMBINADAS, combinadaBonus, getCombinada } from "./combinadas.js";
 
 const MAX_MORALE = 20;
-const GUIDE_SEEN_KEY = "ina-card-guide-seen";
 const COLLECTION_KEY = "ina-card-unlocks-beta-v2";
 const DECK_KEY = "ina-card-active-deck-v1";
 const CHALLENGE_PROGRESS_KEY = "ina-card-challenge-progress-beta-v2";
@@ -214,6 +215,29 @@ const UNLOCK_CHALLENGES = {
   },
 };
 
+const signingGoals = {
+  iceCardsPlayed: ["Juega", "cartas de Hielo"],
+  guardGained: ["Acumula", "puntos de defensa con cartas"],
+  attackDealt: ["Acumula", "puntos de potencia de ataque"],
+  extraDraws: ["Consigue", "robos adicionales"],
+  guardBreakAttacks: ["Ataca a un rival con defensa", "veces"],
+  debuffApplied: ["Aplica", "puntos de debilitación"],
+  goalkeepersPlayed: ["Juega", "cartas de portero"],
+  cardsPlayed: ["Juega", "cartas"],
+  poweredAttacks: ["Realiza", "ataques potenciados de 8 o más"],
+  maxCardsInTurn: ["Juega", "cartas en un mismo turno"],
+  zeroEnergyTurns: ["Termina con la energía a cero", "turnos"],
+  balancePlayed: ["Juega", "cartas de equilibrio"],
+  supportPlayed: ["Juega", "cartas de apoyo"],
+};
+for (const card of CARDS.filter((entry) => entry.challenge)) {
+  const { metric, goal } = card.challenge;
+  const [verb, unit] = signingGoals[metric];
+  UNLOCK_CHALLENGES[card.id] = {
+    metric, goal, unit, title: `Fichar a ${card.name}`, description: `${verb} ${goal} ${unit}.`,
+  };
+}
+
 const RARITIES = {
   normal: { label: "Normal", description: "Carta directa y sencilla" },
   special: { label: "Especial", description: "Técnica o apoyo avanzado del cuerpo técnico" },
@@ -243,6 +267,9 @@ const AFFINITY_ICONS = {
   Sangre: "🩸",
   Tierra: "🪨",
   Neutral: "✦",
+  Cósmico: "☄️",
+  Psíquico: "🔮",
+  Luz: "☀️",
 };
 
 const elements = {
@@ -331,12 +358,15 @@ const elements = {
 };
 
 let socket = null;
+let pendingOnlineEvent = null;
 let token = "";
 let view = null;
 let localState = null;
 let localMode = false;
 let selectedCardId = "";
-let guideOffered = false;
+const signingIds = new Set(SIGNINGS.map((card) => card.id));
+const featuredPlays = COMBINADAS.filter((play) => play.members.length === 2);
+let featureIndex = 0;
 let choiceMode = "";
 let previousScreen = "lobby";
 let currentScreen = "lobby";
@@ -347,6 +377,12 @@ let unlockedCards = loadUnlockedCards();
 let challengeProgress = loadChallengeProgress();
 let workingDeck = getActiveDeck();
 
+unlockEligibleCards();
+renderFeature();
+document.querySelector("#prev-play").addEventListener("click", () => changeFeature(-1));
+document.querySelector("#next-play").addEventListener("click", () => changeFeature(1));
+document.querySelector("#roster-query").addEventListener("input", renderRoster);
+document.querySelector("#roster-filter").addEventListener("change", renderRoster);
 elements.name.value = localStorage.getItem("ina-card-nickname") || "";
 
 elements.create.addEventListener("click", createOnlineRoom);
@@ -359,7 +395,7 @@ elements.leaveMatch.addEventListener("click", leaveSession);
 elements.copyCode.addEventListener("click", copyRoomCode);
 elements.rulesTriggers.forEach((button) => button.addEventListener("click", openRules));
 elements.closeRules.addEventListener("click", () => elements.rules.close());
-elements.finishRules.addEventListener("click", finishRules);
+elements.finishRules.addEventListener("click", () => elements.rules.close());
 elements.closeCardDetail.addEventListener("click", closeCardDetail);
 elements.playDetailedCard.addEventListener("click", playSelectedCard);
 elements.useLeader.addEventListener("click", openLeaderChoice);
@@ -446,6 +482,7 @@ function startLocalDemo() {
 }
 
 function enterOnlineSession(session) {
+  pendingOnlineEvent = null;
   token = session.token;
   localMode = false;
   connectSocket(session.code, session.token);
@@ -466,11 +503,20 @@ function connectSocket(code, playerToken) {
   socket.addEventListener("message", (event) => {
     try {
       const message = JSON.parse(event.data);
-      if (message.type === "state") {
+      if (message.type === "accepted") {
+        recordSuccessfulAction(pendingOnlineEvent);
+        pendingOnlineEvent = null;
+      } else if (message.type === "state") {
+        if (!Array.isArray(message.state.me.recentCards) && pendingOnlineEvent) {
+          // Salas de la beta anterior, que solo envían el estado tras resolver la acción.
+          recordSuccessfulAction(pendingOnlineEvent);
+          pendingOnlineEvent = null;
+        }
         view = message.state;
         elements.waitingNote.textContent = "";
         render();
       } else if (message.type === "error") {
+        pendingOnlineEvent = null;
         showActionError(message.message);
       }
     } catch {
@@ -511,8 +557,9 @@ function sendAction(action) {
     showActionError("Todavía no hay conexión con la sala.");
     return;
   }
+  if (pendingOnlineEvent) return;
+  pendingOnlineEvent = challengeEvent;
   socket.send(JSON.stringify(action));
-  recordSuccessfulAction(challengeEvent);
 }
 
 function render() {
@@ -578,10 +625,7 @@ function renderGame() {
   checkFinishedChallenges();
   elements.endTurn.disabled = !view.isMyTurn || view.phase !== "playing" || Boolean(view.me.pendingChoice);
 
-  if (!guideOffered && !localStorage.getItem(GUIDE_SEEN_KEY)) {
-    guideOffered = true;
-    window.setTimeout(openRules, 300);
-  }
+  renderPlayTrail();
 }
 
 function renderTurnState() {
@@ -666,30 +710,9 @@ function renderLog() {
 
 function renderHand() {
   elements.hand.replaceChildren();
-  const lanes = [
-    { id: "attack", icon: "⚔️", title: "Ataque", hint: "Presiona la moral rival", cards: [] },
-    { id: "defense", icon: "🛡️", title: "Defensa", hint: "Protege tu equipo", cards: [] },
-    { id: "tactics", icon: "📋", title: "Táctica y apoyo", hint: "Combos, gerentes y equilibrio", cards: [] },
-  ];
   for (const cardId of view.me.hand) {
     const card = CARDS_BY_ID[cardId];
-    if (!card) continue;
-    const lane = getHandLane(card);
-    lanes.find((entry) => entry.id === lane)?.cards.push(card);
-  }
-  for (const lane of lanes) {
-    const section = document.createElement("section");
-    section.className = `hand-lane hand-lane-${lane.id}`;
-    section.innerHTML = `<header><span>${lane.icon}</span><div><strong>${lane.title}</strong><small>${lane.hint}</small></div><b>${lane.cards.length}</b></header><div class="hand-lane-track"></div>`;
-    const track = section.querySelector(".hand-lane-track");
-    for (const card of lane.cards) track.append(createCard(card));
-    if (!lane.cards.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty-lane";
-      empty.textContent = lane.id === "attack" ? "Sin cartas ofensivas" : lane.id === "defense" ? "Sin cartas defensivas" : "Sin apoyos";
-      track.append(empty);
-    }
-    elements.hand.append(section);
+    if (card) elements.hand.append(createCard(card));
   }
 
   if (!view.me.hand.length) {
@@ -704,11 +727,53 @@ function renderHand() {
   }
 }
 
-function getHandLane(card) {
-  const attacks = (card.attack || 0) > 0;
-  const defends = (card.guard || 0) > 0;
-  if (card.category === "support" || (attacks && defends) || (!attacks && !defends)) return "tactics";
-  return attacks ? "attack" : "defense";
+function changeFeature(direction) {
+  featureIndex = (featureIndex + direction + featuredPlays.length) % featuredPlays.length;
+  renderFeature();
+}
+
+function renderFeature() {
+  const play = featuredPlays[featureIndex];
+  const cards = play.members.map((id) => CARDS_BY_ID[id]);
+  document.querySelector("#feature-cards").innerHTML = cards.map((card) => `
+    <figure class="feature-card">
+      <img src="${escapeHtml(card.image)}" alt="" />
+      <figcaption><small>${escapeHtml(card.team)}</small><strong>${escapeHtml(card.name)}</strong></figcaption>
+    </figure>`).join("");
+  document.querySelector("#feature-name").textContent = play.name;
+  document.querySelector("#feature-effect").textContent = `${cards.map((card) => card.name).join(" + ")} · ${combinadaBonus(play)}`;
+}
+
+function cardPlays(cardId) {
+  return COMBINADAS.filter((play) => play.members.includes(cardId));
+}
+
+function comboList(cardId) {
+  const plays = cardPlays(cardId);
+  if (!plays.length) return "";
+  return `<ul class="combo-list">${plays.map((play) => {
+    const partners = play.members.filter((id) => id !== cardId).map((id) => CARDS_BY_ID[id].name);
+    return `<li><strong>${escapeHtml(play.name)}</strong> · ${combinadaBonus(play)}<br>Con ${escapeHtml(partners.join(" y "))}</li>`;
+  }).join("")}</ul>`;
+}
+
+function renderPlayTrail() {
+  const recent = view.me.recentCards || [];
+  const cards = recent.map((id) => CARDS_BY_ID[id]).filter(Boolean);
+  document.querySelector("#trail-cards").textContent = cards.length
+    ? cards.map((card) => card.name).join(" → ") : "Aún no has jugado cartas";
+  const hint = document.querySelector("#trail-hint");
+  const matches = [...new Set(view.me.hand)].map((id) => ({ card: CARDS_BY_ID[id], play: getCombinada(recent, id) })).filter((entry) => entry.play);
+  if (matches.length) {
+    hint.textContent = matches.map(({ card, play }) => `${card.name} completa ${play.name} (${combinadaBonus(play)})`).join(" · ");
+  } else {
+    const last = recent.at(-1);
+    const plays = cardPlays(last);
+    hint.textContent = plays.length ? plays.map((play) => {
+      const remaining = play.members.filter((id) => id !== last && !(play.members.length === 3 && id === recent.at(-2)));
+      return `${play.name} con ${remaining.map((id) => CARDS_BY_ID[id].name).join(" y ")}`;
+    }).join(" · ") : "Encadena a los compañeros de una supertécnica. Pasar de turno conserva la jugada.";
+  }
 }
 
 function renderLeader() {
@@ -920,6 +985,8 @@ function createCard(card) {
   const effectiveCost = getEffectiveCardCost(card);
   const article = document.createElement("article");
   article.className = `game-card rarity-${card.rarity || "normal"} role-${card.role || "balance"}${availability.canPlay ? " playable" : " unavailable"}`;
+  const combo = getCombinada(view.me.recentCards, card.id);
+  if (combo) article.classList.add("combo-ready");
   article.setAttribute("aria-label", `${rarity.label}: ${card.name}, ${card.version}`);
 
   article.innerHTML = `
@@ -938,7 +1005,8 @@ function createCard(card) {
       <p class="card-version">${escapeHtml(card.version)}</p>
     </div>
     <div class="effect-pills">${getEffectPills(card).join("")}</div>
-    <p class="card-text">${escapeHtml(getClearCardText(card))}</p>
+    ${combo ? `<p class="combo-flag">Combinada · ${escapeHtml(combo.name)}</p>` : ""}
+    <p class="card-text">${escapeHtml(card.text)}</p>
     <div class="card-preview"><span>Si la juegas ahora</span><strong>${escapeHtml(getCurrentResult(card))}</strong></div>
     <p class="card-status ${availability.canPlay ? "ready" : "blocked"}">${availability.canPlay ? "✓ Lista para jugar" : `ⓘ ${escapeHtml(availability.reason)}`}</p>
     <div class="card-actions">
@@ -1021,6 +1089,9 @@ function getClearCardText(card) {
 
 function getCurrentResult(card) {
   const results = [];
+  const combinada = getCombinada(view.me.recentCards, card.id);
+  const baseAttack = (card.attack || 0) + (combinada?.attack || 0);
+  if (combinada) results.push(combinada.name);
   const affinity = getAffinityPreview(card);
   const reward = affinity.total ? (card.affinityTotal || {}) : {};
   let conditionalBonus = (card.bonusIfBuff && view.me.attackBuff ? card.bonusIfBuff : 0)
@@ -1028,13 +1099,13 @@ function getCurrentResult(card) {
     + (card.bonusIfCardPlayedThisTurn && view.me.cardsPlayedThisTurn > 0 ? card.bonusIfCardPlayedThisTurn : 0)
     + (card.bonusIfHasGuard && view.me.guard > 0 ? card.bonusIfHasGuard : 0)
     + (card.affinityComboBonus && card.bonusIfAffinityPlayed?.some((entry) => view.me.playedAffinitiesThisTurn.includes(entry)) ? card.affinityComboBonus : 0);
-  if (card.attack && hasActiveTalent("shinbad-ramirez") && !view.me.talentUses?.fuerzaDeTiro) conditionalBonus += 1;
+  if (baseAttack && hasActiveTalent("shinbad-ramirez") && !view.me.talentUses?.fuerzaDeTiro) conditionalBonus += 1;
   if (affinity.resonance && card.affinityPrimary === "attack") conditionalBonus += 1;
   conditionalBonus += reward.attack || 0;
   const guardBreakPreview = Math.min((card.guardBreak || 0) + (reward.guardBreak || 0), view.opponent?.guard || 0);
   const rivalGuardAfterCounter = Math.max(0, (view.opponent?.guard || 0) - guardBreakPreview);
-  if (card.attack) {
-    const attack = Math.max(0, card.attack + view.me.attackBuff - view.me.weakness + conditionalBonus);
+  if (baseAttack) {
+    const attack = Math.max(0, baseAttack + view.me.attackBuff - view.me.weakness + conditionalBonus);
     const pierce = Math.min(attack, (card.pierce || 0) + (reward.pierce || 0));
     const blocked = Math.min(rivalGuardAfterCounter, attack - pierce);
     const moraleDamage = Math.max(0, attack - blocked);
@@ -1043,7 +1114,7 @@ function getCurrentResult(card) {
     else results.push(`quita ${moraleDamage} de moral`);
     if (pierce) results.push(`${pierce} atraviesa la defensa`);
   }
-  let guard = (card.guard || 0) + (reward.guard || 0);
+  let guard = (card.guard || 0) + (reward.guard || 0) + (combinada?.guard || 0);
   if (affinity.resonance && card.affinityPrimary === "guard") guard += 1;
   if (card.guard && hasActiveTalent("bronya-wingate") && ["Agua", "Hielo"].includes(card.affinity) && !view.me.talentUses?.defensaPlus) guard += 1;
   if (card.guard && hasActiveTalent("fubuki-sumiye") && /porter[oa]/i.test(card.position || "")) guard += 1;
@@ -1055,7 +1126,7 @@ function getCurrentResult(card) {
       ? "tu curación será anulada"
       : `recuperas ${Math.min(requested, allowed, MAX_MORALE - view.me.morale)} de moral`);
   }
-  const buff = (card.buff || 0) + (reward.buff || 0);
+  const buff = (card.buff || 0) + (reward.buff || 0) + (combinada?.buff || 0);
   const debuff = (card.debuff || 0) + (reward.debuff || 0);
   if (buff) results.push(`guardas +${buff} para tu próximo ataque`);
   if (debuff) results.push(`el próximo ataque rival pierde ${debuff}`);
@@ -1069,6 +1140,7 @@ function getCurrentResult(card) {
   if (hasActiveTalent("pan-walker") && view.me.cardsPlayedThisTurn === 2) energy += 1;
   if (energy) results.push(`recuperas hasta ${energy} de energía`);
   if (card.removeOpponentBuff) results.push(view.opponent?.attackBuff ? "eliminas la potenciación rival" : "el rival no tiene potenciación que eliminar");
+  if (card.nextCardDiscount) results.push(`tu próxima carta cuesta ${card.nextCardDiscount} menos`);
   if (card.guardBreak) results.push(guardBreakPreview ? `destruyes ${guardBreakPreview} de defensa rival antes de atacar` : "el rival no tiene defensa que desmontar");
   if (card.breakAffinity) results.push("rompes la cadena de afinidad rival");
   if (card.healingBlock) results.push("bloqueas su próxima curación");
@@ -1119,6 +1191,7 @@ function openCardDetail(cardId) {
     </section>
     ${card.talent ? `<section class="talent-detail-box"><span aria-hidden="true">✦</span><div><strong>Talento de descarte · ${escapeHtml(card.talent.name)}</strong><p>${escapeHtml(card.talent.text)}</p></div></section>` : ""}
     ${card.affinityTotal ? `<section class="affinity-detail-box"><span aria-hidden="true">${getAffinityIcon(card.affinity)}</span><div><strong>Afinidad Total · ${escapeHtml(card.affinity)} ×3</strong><p>${escapeHtml(card.affinityTotal.text)}</p></div></section>` : ""}
+    ${comboList(card.id)}
     <section class="current-result-box">
       <span>Resultado con el estado actual</span>
       <strong>${escapeHtml(getCurrentResult(card))}</strong>
@@ -1180,9 +1253,26 @@ function renderNotebook() {
   const unlockedCount = CARDS.filter((card) => unlockedCards.has(card.id)).length;
   elements.collectionCount.textContent = `${unlockedCount}/${CARDS.length}`;
   elements.collectionProgressBar.style.width = `${(unlockedCount / CARDS.length) * 100}%`;
-  elements.notebookGrid.replaceChildren(...CARDS.map(createNotebookCard));
+  renderRoster();
   elements.coachCollectionGrid.replaceChildren(...COACHES.map(createCoachCollectionCard));
   renderDeckBuilder();
+}
+
+function renderRoster() {
+  const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const query = normalize(document.querySelector("#roster-query").value.trim());
+  const filter = document.querySelector("#roster-filter").value;
+  const cards = CARDS.filter((card) => {
+    if (filter === "owned" && !unlockedCards.has(card.id)) return false;
+    if (filter === "locked" && unlockedCards.has(card.id)) return false;
+    if (filter === "new" && !signingIds.has(card.id)) return false;
+    const plays = cardPlays(card.id);
+    if (filter === "combo" && !plays.length) return false;
+    return normalize([card.name, card.team, card.version, card.affinity, ...plays.map((play) => play.name)].join(" ")).includes(query);
+  });
+  document.querySelector("#roster-results").textContent = cards.length
+    ? `${cards.length} ${cards.length === 1 ? "carta" : "cartas"}` : "Ninguna carta coincide con la búsqueda.";
+  elements.notebookGrid.replaceChildren(...cards.map(createNotebookCard));
 }
 
 function createCoachCollectionCard(coach) {
@@ -1206,17 +1296,20 @@ function createNotebookCard(card) {
   article.className = `notebook-card rarity-${card.rarity || "normal"}${unlocked ? " unlocked" : " locked"}`;
   article.innerHTML = `
     <div class="notebook-card-art">
-      <img src="${escapeHtml(card.image)}" alt="${unlocked ? escapeHtml(card.name) : "Carta por descubrir"}" />
-      <span class="notebook-card-state">${unlocked ? "✓ Desbloqueada" : "🔒 Por descubrir"}</span>
+      <img loading="lazy" src="${escapeHtml(card.image)}" alt="" />
+      <span class="notebook-card-state">${unlocked ? "En tu colección" : "Pendiente"}</span>
       <span class="notebook-card-cost">⚡ ${card.cost}</span>
     </div>
     <div class="notebook-card-copy">
       <div class="card-topline"><span class="rarity-badge rarity-${escapeHtml(card.rarity || "normal")}">${escapeHtml(rarity.label)}</span><span>${role.icon} ${escapeHtml(role.label)}</span></div>
-      <h3>${unlocked ? escapeHtml(card.name) : "Expediente oculto"}</h3>
-      <p class="notebook-version">${unlocked ? escapeHtml(card.version) : escapeHtml(card.team)}</p>
-      ${unlocked
-        ? `<div class="effect-pills">${getEffectPills(card).join("")}</div><p>${escapeHtml(getClearCardText(card))}</p><small>${escapeHtml(card.tip || "")}</small>`
-        : `<div class="unlock-challenge"><span aria-hidden="true">🎯</span><div><strong>${escapeHtml(challenge?.title || "Desafío secreto")}</strong><p>${escapeHtml(challenge?.description || "Sigue jugando para descubrir esta carta.")}</p>${getChallengeProgressMarkup(card.id)}</div></div>`}
+      <h3>${escapeHtml(card.name)}</h3>
+      <p class="notebook-version">${escapeHtml(card.version)} · ${escapeHtml(card.team)}</p>
+      <p>${escapeHtml(card.text)}</p>
+      <details class="scout-details"><summary>Ficha táctica</summary>
+        <p>${escapeHtml([card.affinityTotal?.text && `Afinidad Total · ${card.affinityTotal.text}`, card.talent?.text, card.tip].filter(Boolean).join(" "))}</p>
+        ${comboList(card.id)}
+      </details>
+      ${unlocked ? "" : `<div class="unlock-challenge"><div><strong>Desafío de fichaje</strong><p>${escapeHtml(challenge?.description || "")}</p>${getChallengeProgressMarkup(card.id)}</div></div>`}
     </div>
   `;
   article.querySelector("img").addEventListener("error", (event) => {
@@ -1279,7 +1372,7 @@ function renderDeckBuilder() {
     item.className = `deck-card rarity-${card.rarity || "normal"}${unlocked ? "" : " locked"}`;
     item.innerHTML = `
       <div><img src="${escapeHtml(card.image)}" alt="" /><span>${unlocked ? `×${amount}` : "🔒"}</span></div>
-      <section><small>${escapeHtml((RARITIES[card.rarity] || RARITIES.normal).label)}</small><strong>${unlocked ? escapeHtml(card.name) : "Carta oculta"}</strong><p>${unlocked ? escapeHtml(card.version) : escapeHtml(UNLOCK_CHALLENGES[card.id]?.description || "Desbloquéala en el Cuaderno")}</p></section>
+      <section><small>${escapeHtml((RARITIES[card.rarity] || RARITIES.normal).label)}</small><strong>${escapeHtml(card.name)}</strong><p>${unlocked ? escapeHtml(card.version) : escapeHtml(UNLOCK_CHALLENGES[card.id]?.description || "Desbloquéala en el Cuaderno")}</p></section>
       <button type="button" ${canAdd ? "" : "disabled"}>${amount >= MAX_COPIES ? "Máximo" : unlocked ? "+ Añadir" : "Bloqueada"}</button>
     `;
     item.querySelector("button").addEventListener("click", () => changeDeckCard(card.id, 1));
@@ -1418,8 +1511,10 @@ function getChallengeEvent(action) {
   if (!card || !view) return { type: action.type };
   const conditionalBonus = (card.bonusIfBuff && view.me.attackBuff ? card.bonusIfBuff : 0)
     + (card.bonusIfNoGuard && !view.opponent?.guard ? card.bonusIfNoGuard : 0);
-  const attack = card.attack
-    ? Math.max(0, card.attack + view.me.attackBuff - view.me.weakness + conditionalBonus)
+  const combinada = getCombinada(view.me.recentCards, card.id);
+  const baseAttack = (card.attack || 0) + (combinada?.attack || 0);
+  const attack = baseAttack
+    ? Math.max(0, baseAttack + view.me.attackBuff - view.me.weakness + conditionalBonus)
     : 0;
   return {
     type: action.type,
@@ -1427,7 +1522,7 @@ function getChallengeEvent(action) {
     extraDraw: card.draw || 0,
     poweredAttack: view.me.attackBuff > 0 && attack >= 8,
     attack,
-    guardGained: card.guard || 0,
+    guardGained: (card.guard || 0) + (combinada?.guard || 0),
     supportPlayed: card.category === "support" ? 1 : 0,
     balancePlayed: card.role === "balance" ? 1 : 0,
     debuffApplied: card.debuff || 0,
@@ -1504,11 +1599,6 @@ function openRules() {
     elements.rules.showModal();
     elements.rules.scrollTop = 0;
   }
-}
-
-function finishRules() {
-  localStorage.setItem(GUIDE_SEEN_KEY, "true");
-  elements.rules.close();
 }
 
 function showContextHelp(message) {
@@ -1598,6 +1688,7 @@ async function copyRoomCode() {
 }
 
 function leaveSession() {
+  pendingOnlineEvent = null;
   if (socket) socket.close();
   socket = null;
   token = "";
@@ -1606,7 +1697,6 @@ function leaveSession() {
   localMode = false;
   selectedCardId = "";
   choiceMode = "";
-  guideOffered = false;
   cardsPlayedThisTurn = 0;
   lastFinishedChallenge = "";
   elements.connectionNote.textContent = "";

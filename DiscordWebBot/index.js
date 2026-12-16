@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { comandoPurge } = require("./purge");
 const { comandoNarrador } = require("./narrador");
+const { leerPersonajesPoder, valorPoder, crearTarjetaScouter, crearComparacionScouter, gestionarMenuScouter } = require("./scouter");
 const { execSync } = require("child_process");
 
 require("dotenv").config();
@@ -19,7 +20,8 @@ const client = new Client({
 const {
     ActionRowBuilder,
     ButtonBuilder,
-    ButtonStyle
+    ButtonStyle,
+    MessageFlags
 } = require("discord.js");
 
 const URL_BOLOS = "https://yisusschrist.github.io/Web-Rol/bolos.html";
@@ -34,7 +36,6 @@ const RUTA_DATOS_CALENDARIO = path.join(__dirname, "..", "calendario-datos.js");
 const RUTA_EMBARAZOS = path.join(__dirname, "..", "embarazos.html");
 const RUTA_PERSONAJES = path.join(__dirname, "..", "personajes.json");
 const RUTA_PERSONAJES_DATOS = path.join(__dirname, "..", "personajes-datos.js");
-const RUTA_PODER = path.join(__dirname, "..", "poder.html");
 const RUTA_ESTADO_BOT = path.join(__dirname, ".bot-state.json");
 
 const CONFIG_AVISOS = {
@@ -62,6 +63,7 @@ const COMANDOS = new Map([
     ["calc", { nombre: "calc", aliases: [] }],
     ["podercalc", { nombre: "podercalc", aliases: [] }],
     ["poder", { nombre: "poder", aliases: [] }],
+    ["comparar", { nombre: "comparar", aliases: [] }],
     ["tit", { nombre: "tit", aliases: [] }],
     ["equipos", { nombre: "equipos", aliases: [] }],
     ["bolos", { nombre: "bolos", aliases: [] }],
@@ -289,38 +291,6 @@ function extraerEventosCalendario() {
     }
 
     return eventos;
-}
-
-function extraerPersonajesPoder() {
-    if (!fs.existsSync(RUTA_PODER)) return null;
-
-    const html = fs.readFileSync(RUTA_PODER, "utf8");
-
-    const inicio = html.indexOf("const characters =");
-
-    if (inicio === -1) return [];
-
-    const inicioArray = html.indexOf("[", inicio);
-    const finArray = html.indexOf("];", inicioArray);
-
-    if (inicioArray === -1 || finArray === -1) return [];
-
-    let textoArray = html.slice(inicioArray, finArray + 1);
-
-    textoArray = textoArray
-        .replace(/\/\/.*$/gm, "")
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        .replace(/,\s*]/g, "]")
-        .replace(/,\s*}/g, "}");
-
-    try {
-        return Function(`"use strict"; return (${textoArray});`)();
-    } catch (error) {
-        console.error("Error leyendo characters de poder.html:", error);
-        console.log("Fragmento problemático:");
-        console.log(textoArray.slice(0, 1000));
-        return [];
-    }
 }
 
 function extraerEmbarazos() {
@@ -723,7 +693,7 @@ function crearPaginaAyuda(indice) {
             titulo: "🎂 Calendario y familias",
             descripcion: "Consulta fechas concretas, personajes o un periodo próximo.",
             campos: [
-                ["Cumpleaños", "`-cumples` · `-cumples hoy` · `-cumples mañana`\n`-cumples 24/12` · `-cumples Freyja Kane`"],
+                ["Cumpleaños", "`-cumples` · `-cumples ayer` · `-cumples hoy` · `-cumples mañana`\n`-cumples 24/12` · `-cumples Freyja Kane`"],
                 ["Próximos", "`-cumples proximos 30`\nMuestra los cumpleaños de los próximos 30 días (entre 1 y 365).\n`-proximoscumples` conserva la lista rápida de 10 eventos."],
                 ["Familias", "`-embarazos` · `-nacimientos`"]
             ]
@@ -732,7 +702,8 @@ function crearPaginaAyuda(indice) {
             titulo: "📚 Personajes y utilidades",
             descripcion: "Información, cálculos y enlaces relacionados con Web-Rol.",
             campos: [
-                ["Personajes", "`-personaje Freyja` · `-track Mio Naruse`\n`-poder Freyja Kane` · `-podercalc Freyja Kane * 100` · `-wiki Nara Midori`"],
+                ["Scouter", "`-poder Freyja` abre la ficha.\n`-comparar Freyja, Ares` compara dos personajes y permite elegir sus formas.\n`-podercalc Freyja Kane * 100` calcula a partir del poder base."],
+                ["Personajes", "`-personaje Freyja` · `-track Mio Naruse` · `-wiki Nara Midori`"],
                 ["Cálculos", "`-calc 1500 * 2 + 300`\n`-multi 51000000 50`"],
                 ["Web y proyecto", "`-bolos` · `-roadmap` · `-ultimocambio`"],
                 ["Limpiar mensajes", "`-purge all ///`\nBorra los mensajes que contengan ese texto entre los 50 anteriores al comando. Requiere Gestionar mensajes."]
@@ -788,6 +759,11 @@ function formatearFechaEvento(evento) {
     return `${String(evento.dia).padStart(2, "0")}/${String(evento.mes).padStart(2, "0")}`;
 }
 
+function lineaEdadCumpleanos({ tipo, edad }) {
+    if (tipo !== "birthday" || !Number.isInteger(edad) || edad < 0) return "";
+    return `\n*cumple ${edad} ${edad === 1 ? "año" : "años"}*`;
+}
+
 async function comandoCumples(message, argumentos, soloProximos = false) {
     const eventos = extraerEventosCalendario();
     if (!eventos) {
@@ -821,7 +797,7 @@ async function comandoCumples(message, argumentos, soloProximos = false) {
         const descripcion = proximos.map(evento => {
             const icono = evento.tipo === "birthday" ? "🎂" : "💍";
             const espera = evento.dias === 0 ? "hoy" : evento.dias === 1 ? "mañana" : `en ${evento.dias} días`;
-            return `${icono} **${formatearFechaEvento(evento)}** · ${evento.nombre} _(${espera})_`;
+            return `${icono} **${formatearFechaEvento(evento)}** · ${evento.nombre} _(${espera})_${lineaEdadCumpleanos(evento)}`;
         }).join("\n");
 
         const titulo = soloProximos ? "🎂 Próximos eventos" : `🎂 Cumpleaños de los próximos ${dias} días`;
@@ -831,11 +807,13 @@ async function comandoCumples(message, argumentos, soloProximos = false) {
         return message.channel.send({ embeds: [embed] });
     }
 
-    let fecha = new Date();
+    // Calculamos días de calendario de Madrid sin depender del huso horario del servidor.
+    const { year, month, day } = obtenerFechaEnZonaHoraria();
+    let fecha = new Date(Date.UTC(year, month - 1, day));
     let buscarNombre = false;
 
-    if (normalizada === "manana") {
-        fecha.setDate(fecha.getDate() + 1);
+    if (normalizada === "ayer" || normalizada === "manana") {
+        fecha.setUTCDate(day + (normalizada === "ayer" ? -1 : 1));
     } else if (normalizada && normalizada !== "hoy") {
         const matchFecha = normalizada.match(/^(\d{1,2})[\/-](\d{1,2})$/);
         if (!matchFecha) {
@@ -843,8 +821,8 @@ async function comandoCumples(message, argumentos, soloProximos = false) {
         } else {
             const dia = Number(matchFecha[1]);
             const mes = Number(matchFecha[2]);
-            const candidata = new Date(fecha.getFullYear(), mes - 1, dia);
-            if (candidata.getDate() !== dia || candidata.getMonth() !== mes - 1) {
+            const candidata = new Date(Date.UTC(year, mes - 1, dia));
+            if (candidata.getUTCDate() !== dia || candidata.getUTCMonth() !== mes - 1) {
                 return message.reply({ embeds: [crearEmbedError("❌ Fecha no válida", "Usa una fecha real en formato `DD/MM`.")] });
             }
             fecha = candidata;
@@ -866,10 +844,15 @@ async function comandoCumples(message, argumentos, soloProximos = false) {
             )] });
         }
 
-        const descripcion = coincidencias
+        let descripcion = coincidencias
             .sort((a, b) => a.mes - b.mes || a.dia - b.dia)
-            .map(evento => `🎂 **${evento.nombre}** · ${formatearFechaEvento(evento)}`)
-            .join("\n");
+            .map(evento => `🎂 **${evento.nombre}** · ${formatearFechaEvento(evento)}${lineaEdadCumpleanos(evento)}`)
+            .join("\n\n");
+        if (descripcion.length > 4096) {
+            const aviso = "\n\n… Prueba con un nombre más concreto.";
+            const corte = descripcion.lastIndexOf("\n\n", 4096 - aviso.length);
+            descripcion = descripcion.slice(0, corte) + aviso;
+        }
         return message.channel.send({ embeds: [crearEmbedBase({
             color: ESTILO_EMBEDS.colores.calendario,
             titulo: `🔎 Cumpleaños: ${consulta}`,
@@ -878,8 +861,8 @@ async function comandoCumples(message, argumentos, soloProximos = false) {
         })] });
     }
 
-    const dia = fecha.getDate();
-    const mes = fecha.getMonth() + 1;
+    const dia = fecha.getUTCDate();
+    const mes = fecha.getUTCMonth() + 1;
     const encontrados = eventos.filter(evento => evento.dia === dia && evento.mes === mes);
     if (!encontrados.length) {
         return message.channel.send({ embeds: [crearEmbedVacio(`📅 Eventos del ${dia}/${mes}`, "No hay eventos registrados para esta fecha.")] });
@@ -888,7 +871,10 @@ async function comandoCumples(message, argumentos, soloProximos = false) {
     const embed = crearEmbedBase({ color: ESTILO_EMBEDS.colores.calendario, titulo: `📅 Eventos del ${dia}/${mes}`, pie: "Calendario Web-Rol" });
     const cumpleanos = encontrados.filter(evento => evento.tipo === "birthday");
     const aniversarios = encontrados.filter(evento => evento.tipo === "anniversary");
-    if (cumpleanos.length) embed.addFields({ name: "🎂 Cumpleaños", value: cumpleanos.map(evento => `🎉 ${evento.nombre}`).join("\n") });
+    if (cumpleanos.length) embed.addFields({
+        name: "🎂 Cumpleaños",
+        value: cumpleanos.map(evento => `🎉 **${evento.nombre}**${lineaEdadCumpleanos(evento)}`).join("\n\n")
+    });
     if (aniversarios.length) embed.addFields({ name: "💍 Aniversarios", value: aniversarios.map(evento => `❤️ ${evento.nombre}`).join("\n") });
     return message.channel.send({ embeds: [embed] });
 }
@@ -969,6 +955,15 @@ client.once("ready", async () => {
         comprobarAvisosDiarios().catch(error => console.error("Error en el aviso diario:", error));
     }, 60 * 1000);
 });
+
+client.on("interactionCreate", interaction =>
+    gestionarMenuScouter(interaction).catch(error => {
+        console.error("Error al actualizar el Scouter:", error.message);
+        const aviso = { content: "No se ha podido actualizar el Scouter. Vuelve a abrir el comando.", flags: MessageFlags.Ephemeral };
+        const respuesta = interaction.replied || interaction.deferred ? interaction.followUp(aviso) : interaction.reply(aviso);
+        return respuesta.catch(() => {});
+    })
+);
 
 client.on("messageCreate", async (message) => {
     if (message.author.bot) return;
@@ -1094,6 +1089,7 @@ if (!pagina) {
                     name: "📅 Calendario",
                     value:
                         "`-cumples`\n" +
+                        "`-cumples ayer`\n" +
                         "`-cumples hoy`\n" +
                         "`-cumples mañana`\n" +
                         "`-cumples 24/12`\n" +
@@ -1154,12 +1150,6 @@ if (!pagina) {
 
         return message.channel.send({ embeds: [embed] });
     }
-
-    const { WebhookClient } = require('discord.js');
-
-const chatotWebhook = new WebhookClient({
-    url: process.env.CHATOT_WEBHOOK
-});
 
 if (solicitud?.nombre === "helpst") {
     const embed = new EmbedBuilder()
@@ -1575,9 +1565,9 @@ if (solicitud?.nombre === "st" && solicitud.argumentos) {
 }
     if (solicitud?.nombre === "podercalc") {
 
-    const texto = contenido.replace("-podercalc", "").trim();
+    const texto = solicitud.argumentos;
 
-    const match = texto.match(/(.+?)\s*([\*\/\+\-])\s*(\d+(?:\.\d+)?)/);
+    const match = texto.match(/^(.+?)\s*([*\/+\-])\s*(\d+(?:[.,]\d+)?)$/);
 
     if (!match) {
         const embed = crearEmbedError(
@@ -1590,21 +1580,21 @@ if (solicitud?.nombre === "st" && solicitud.argumentos) {
 
     const nombrePersonaje = match[1].trim();
     const operador = match[2];
-    const valor = Number(match[3]);
+    const valor = Number(match[3].replace(",", "."));
 
-    const personajes = extraerPersonajesPoder();
+    const personajes = leerPersonajesPoder();
 
     if (!personajes || personajes.length === 0) {
         const embed = crearEmbedError(
-            "❌ No he podido leer poder.html",
-            "Comprueba que exista y que contenga `const characters = [...]`"
+            "Scouter sin datos",
+            "No he podido cargar el archivo de fuerza de Web-Rol."
         );
 
         return message.reply({ embeds: [embed] });
     }
 
     const personaje = personajes.find(p =>
-        p.name.toLowerCase() === nombrePersonaje.toLowerCase()
+        normalizarBusqueda(p.name) === normalizarBusqueda(nombrePersonaje)
     );
 
     if (!personaje) {
@@ -1614,13 +1604,16 @@ if (solicitud?.nombre === "st" && solicitud.argumentos) {
             : "";
         const embed = crearEmbedError(
             "❌ Personaje no encontrado",
-            `No he encontrado a **${nombrePersonaje}** en poder.html.${ayuda}`
+            `No he encontrado a **${nombrePersonaje}** en el archivo de fuerza.${ayuda}`
         );
 
         return message.reply({ embeds: [embed] });
     }
 
-    const base = Number(personaje.strength);
+    const base = valorPoder(personaje);
+    if (base === null) {
+        return message.reply({ embeds: [crearEmbedVacio("Poder sin registrar", `${personaje.name} aún no tiene una lectura base.`)] });
+    }
 
     let resultado = base;
 
@@ -1637,6 +1630,10 @@ if (solicitud?.nombre === "st" && solicitud.argumentos) {
         case "-":
             resultado = base - valor;
             break;
+    }
+
+    if (!Number.isFinite(valor) || !Number.isFinite(resultado)) {
+        return message.reply({ embeds: [crearEmbedError("Operación sin resultado finito", "Comprueba el valor y que el divisor sea distinto de cero.")] });
     }
 
     const embed = new EmbedBuilder()
@@ -1668,72 +1665,38 @@ if (solicitud?.nombre === "st" && solicitud.argumentos) {
     return message.channel.send({ embeds: [embed] });
 }
 
-if (solicitud?.nombre === "poder") {
-
-    const nombreBuscado = contenido.replace("-poder", "").trim();
-
-    if (!nombreBuscado) {
-        const embed = crearEmbedError(
-            "❌ Falta el nombre",
-            "Ejemplo:\n`-poder Freyja Kane`"
-        );
-
-        return message.reply({ embeds: [embed] });
+    if (solicitud?.nombre === "poder" || solicitud?.nombre === "comparar") {
+        const comparar = solicitud.nombre === "comparar";
+        const consultas = comparar ? solicitud.argumentos.split(",").map(s => s.trim()) : [solicitud.argumentos];
+        if (comparar && (consultas.length !== 2 || consultas.some(s => !s))) {
+            return message.reply({ embeds: [crearEmbedError("Indica dos personajes", "Separa los nombres con una coma. Ejemplo: `-comparar Freyja, Ares`.")] });
+        }
+        if (!consultas[0]) {
+            return message.reply({ embeds: [crearEmbedError("❌ Falta el nombre", "Ejemplo: `-poder Freyja Kane`")] });
+        }
+        const catalogo = leerPersonajesPoder();
+        if (!catalogo.length) {
+            return message.reply({ embeds: [crearEmbedError("Scouter sin datos", "No he podido cargar el archivo de fuerza de Web-Rol.")] });
+        }
+        const seleccion = [];
+        for (const consulta of consultas) {
+            const termino = normalizarBusqueda(consulta);
+            const exacto = catalogo.find(p => normalizarBusqueda(p.name) === termino);
+            const coincidencias = exacto ? [exacto] : catalogo.filter(p => normalizarBusqueda(p.name).includes(termino));
+            if (!coincidencias.length) {
+                const sugerencias = sugerirNombres(termino, catalogo.map(p => p.name));
+                const ayuda = sugerencias.length ? `\n¿Quizá querías decir **${sugerencias.join(", ")}**?` : "";
+                return message.reply({ embeds: [crearEmbedError("❌ Personaje no encontrado", `No he encontrado a **${consulta}** en el archivo de fuerza.${ayuda}`)] });
+            }
+            if (comparar && coincidencias.length > 1) {
+                const ejemplos = coincidencias.slice(0, 6).map(p => p.name).join(", ");
+                return message.reply({ embeds: [crearEmbedError("Hay varios personajes con ese nombre", `Especifica el nombre completo para **${consulta}**. Coincidencias: ${ejemplos}.`)] });
+            }
+            seleccion.push(coincidencias[0]);
+        }
+        const ficha = comparar ? crearComparacionScouter(seleccion, message.author.id) : crearTarjetaScouter(seleccion[0], message.author.id);
+        return message.channel.send(ficha).catch(error => console.error("No se pudo enviar la ficha del Scouter:", error.message));
     }
-
-    const personajes = extraerPersonajesPoder();
-
-    if (!personajes || personajes.length === 0) {
-        const embed = crearEmbedError(
-            "❌ No he podido leer poder.html",
-            "Comprueba que exista y que contenga `const characters = [...]`"
-        );
-
-        return message.reply({ embeds: [embed] });
-    }
-
-    const personaje = personajes.find(p =>
-        p.name.toLowerCase().includes(nombreBuscado.toLowerCase())
-    );
-
-    if (!personaje) {
-        const sugerencias = sugerirNombres(nombreBuscado, personajes.map(p => p.name));
-        const ayuda = sugerencias.length
-            ? `\n\n¿Quizá querías decir ${sugerencias.map(nombre => `**${nombre}**`).join(", ")}?`
-            : "";
-        const embed = crearEmbedError(
-            "❌ Personaje no encontrado",
-            `No he encontrado a **${nombreBuscado}** en poder.html.${ayuda}`
-        );
-
-        return message.reply({ embeds: [embed] });
-    }
-
-    let descripcion =
-        `🔥 **Poder Base**\n` +
-        `# ${formatearNumero(personaje.strength)}`;
-
-    if (personaje.transformations && personaje.transformations.length > 0) {
-        descripcion += "\n\n⚡ **Transformaciones**\n";
-
-        personaje.transformations.forEach(t => {
-            descripcion +=
-                `• **${t.name}** → ${formatearNumero(t.strength)}\n`;
-        });
-    }
-
-    const embed = new EmbedBuilder()
-        .setColor(0xF39C12)
-        .setTitle(`🔥 ${personaje.name}`)
-        .setDescription(descripcion)
-        .setTimestamp();
-
-    // if (personaje.photo) {
-    // embed.setThumbnail(personaje.photo);
-    // }
-
-    return message.channel.send({ embeds: [embed] });
-}
 
 if (solicitud?.nombre === "tit") {
     return message.channel.send(
@@ -1747,10 +1710,10 @@ if (solicitud?.nombre === "tit") {
     }
 
     if (message.content === '-chatot') {
-    await chatotWebhook.send({
-        content: 'La verdad que sí'
-    });
-}
+        const { WebhookClient } = require("discord.js");
+        const chatotWebhook = new WebhookClient({ url: process.env.CHATOT_WEBHOOK });
+        await chatotWebhook.send({ content: "La verdad que sí" });
+    }
 
 if (solicitud?.nombre === "bolos") {
 

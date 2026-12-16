@@ -128,6 +128,7 @@ export class GameRoom extends DurableObject {
       applyAction(state, token, action);
       await this.persist(state);
       this.broadcast(state);
+      socket.send(JSON.stringify({ type: "accepted" }));
     } catch (error) {
       socket.send(JSON.stringify({ type: "error", message: friendlyError(error) }));
     }

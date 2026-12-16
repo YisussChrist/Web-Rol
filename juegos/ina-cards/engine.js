@@ -10,6 +10,7 @@ import {
   MIN_UNIQUE_CARDS,
   STARTER_DECK,
 } from "./cards.js";
+import { combinadaBonus, getCombinada } from "./combinadas.js";
 
 const MAX_MORALE = 20;
 const MAX_ENERGY = 8;
@@ -141,6 +142,7 @@ function createPlayer(token, name, deck = STARTER_DECK) {
     cardsPlayedThisTurn: 0,
     attackCardsPlayedThisTurn: 0,
     playedAffinitiesThisTurn: [],
+    recentCards: [],
     affinityChain: "",
     affinityCount: 0,
     talentUses: {},
@@ -222,6 +224,8 @@ function playCard(state, playerIndex, cardId) {
   const rivalHadNoGuard = rival.guard <= 0;
   const affinity = getAffinityTrigger(player, card);
   const affinityReward = affinity.total ? (card.affinityTotal || {}) : {};
+  const combinada = getCombinada(player.recentCards, card.id);
+  const baseAttack = (card.attack || 0) + (combinada?.attack || 0);
   let conditionalBonus = 0;
   if (card.bonusIfBuff && hadBuff) conditionalBonus += card.bonusIfBuff;
   if (card.bonusIfNoGuard && rivalHadNoGuard) conditionalBonus += card.bonusIfNoGuard;
@@ -234,7 +238,7 @@ function playCard(state, playerIndex, cardId) {
   let talentAttack = 0;
   let talentGuard = 0;
   const talentMessages = [];
-  if ((card.attack || 0) > 0 && activeTalents.has("fuerza-de-tiro") && !player.talentUses.fuerzaDeTiro) {
+  if (baseAttack > 0 && activeTalents.has("fuerza-de-tiro") && !player.talentUses.fuerzaDeTiro) {
     talentAttack += 1;
     player.talentUses.fuerzaDeTiro = true;
     talentMessages.push("Fuerza de Tiro: +1 de ataque");
@@ -255,13 +259,13 @@ function playCard(state, playerIndex, cardId) {
   const resonanceAttack = affinity.resonance && card.affinityPrimary === "attack" ? 1 : 0;
   const resonanceGuard = affinity.resonance && card.affinityPrimary === "guard" ? 1 : 0;
   const attackBonus = conditionalBonus + talentAttack + resonanceAttack + (affinityReward.attack || 0);
-  const guardGained = (card.guard || 0) + talentGuard + resonanceGuard + (affinityReward.guard || 0);
+  const guardGained = (card.guard || 0) + talentGuard + resonanceGuard + (affinityReward.guard || 0) + (combinada?.guard || 0);
   const pierce = (card.pierce || 0) + (affinityReward.pierce || 0);
   const guardBreak = (card.guardBreak || 0) + (affinityReward.guardBreak || 0);
   const guardDestroyed = Math.min(rival.guard, guardBreak);
   if (guardDestroyed) rival.guard -= guardDestroyed;
 
-  let attack = card.attack || 0;
+  let attack = baseAttack;
   if (attack > 0) {
     attack = Math.max(0, attack + player.attackBuff - player.weakness + attackBonus);
     player.attackBuff = 0;
@@ -287,7 +291,7 @@ function playCard(state, playerIndex, cardId) {
     }
   }
   if (card.cleanse) player.weakness = 0;
-  const buffGained = (card.buff || 0) + (affinityReward.buff || 0);
+  const buffGained = (card.buff || 0) + (affinityReward.buff || 0) + (combinada?.buff || 0);
   const debuffGiven = (card.debuff || 0) + (affinityReward.debuff || 0);
   const energyGained = (card.energyGain || 0) + (affinityReward.energyGain || 0);
   let cardsDrawn = (card.draw || 0) + (affinityReward.draw || 0);
@@ -340,7 +344,8 @@ function playCard(state, playerIndex, cardId) {
   }
 
   player.cardsPlayedThisTurn += 1;
-  if ((card.attack || 0) > 0) player.attackCardsPlayedThisTurn += 1;
+  player.recentCards = [...(player.recentCards || []), card.id].slice(-2);
+  if (baseAttack > 0) player.attackCardsPlayedThisTurn += 1;
   if (card.category === "player" && card.affinity) {
     player.playedAffinitiesThisTurn.push(card.affinity);
     player.affinityChain = affinity.total ? "" : card.affinity;
@@ -354,6 +359,7 @@ function playCard(state, playerIndex, cardId) {
   }
 
   const details = [];
+  if (combinada) details.push(`${combinada.name} · ${combinadaBonus(combinada)}`);
   if (attack) details.push(`${attack} de ataque`);
   if (conditionalBonus) details.push(`bonificación de +${conditionalBonus}`);
   if (pierce) details.push(`hasta ${pierce} atraviesa defensa`);
@@ -760,6 +766,7 @@ function playerView(player, revealHand) {
     cardsPlayedThisTurn: player.cardsPlayedThisTurn || 0,
     attackCardsPlayedThisTurn: player.attackCardsPlayedThisTurn || 0,
     playedAffinitiesThisTurn: [...(player.playedAffinitiesThisTurn || [])],
+    recentCards: [...(player.recentCards || [])],
     affinityChain: player.affinityChain || "",
     affinityCount: player.affinityCount || 0,
     talentUses: { ...(player.talentUses || {}) },

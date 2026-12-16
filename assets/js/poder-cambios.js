@@ -22,5 +22,6 @@
       return { ...c, change: compare(c, previous), transformations: (c.transformations || []).map(t => ({ ...t, change: compare(t, forms.get(key(t.name))) })) };
     });
   }
-  window.PowerChanges = { annotate, compare };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { power };
+  if (typeof window !== 'undefined') window.PowerChanges = { annotate, compare };
 })();

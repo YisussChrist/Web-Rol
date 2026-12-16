@@ -60,8 +60,8 @@
     const CATEGORY_CONFIG = {
       "General": { color: "#dfbc74", accent2: "#ed9857", background: "" },
       "Inazuma Eleven": { color: "#3b82f6", accent2: "#22d3ee", background: "backgrounds/IEW.jpg" },
-      "Dragon Ball": { color: "#f97316", accent2: "#facc15", background: "backgrounds/namek.png" },
-      "Pokémon": { color: "#22c55e", accent2: "#38bdf8", background: "Pokemon/Mapa/Etruria.png" },
+      "Dragon Ball": { color: "#f97316", accent2: "#facc15", background: "backgrounds/namek.webp" },
+      "Pokémon": { color: "#22c55e", accent2: "#38bdf8", background: "backgrounds/etruria.webp" },
       "Minijuegos": { color: "#facc15", accent2: "#fb7185", background: "" }
     };
 
@@ -72,10 +72,8 @@
       "Poder": { background: "backgrounds/poder.webp", music: "music/db/poder.mp3", color: "#ff9800" }
     */
     const PAGE_EXTRAS = {
-      "Poder": { background: "backgrounds/namek.png", color: "#ff9800", accent2: "#ffd54f" },
-      "Mapa": { background: "Pokemon/Mapa/Etruria.png", color: "#22c55e", accent2: "#38bdf8" },
-      "Team Builder": { background: "backgrounds/IEW.jpg", color: "#3b82f6", accent2: "#22d3ee" },
-      "Inventario": { background: "backgrounds/IEW.jpg" },
+      "Mapa": { artwork: CATEGORY_CONFIG["Pokémon"].background },
+      "Poder": { color: "#ff9800", accent2: "#ffd54f" },
       "Héroes": { background: "backgrounds/heroes.jpg", color: "#facc15", accent2: "#fb923c" }
     };
 
@@ -398,7 +396,12 @@
     function enrichPage(page) {
       const category = CATEGORY_CONFIG[page.category] || {};
       const extra = PAGE_EXTRAS[page.title] || {};
-      return { ...category, ...page, ...extra, id: slugify(page.title) };
+      const id = slugify(page.title);
+      return { artwork: `backgrounds/paneles/${id}.webp`, ...category, ...page, ...extra, id };
+    }
+
+    function panelArt(src) {
+      return `<img class="panel-art" src="${escapeHTML(src)}" alt="" loading="lazy" decoding="async" fetchpriority="low">`;
     }
     const ENRICHED_PAGES = PAGES.map(enrichPage);
 
@@ -454,6 +457,7 @@
         dynamicBg.style.backgroundImage = `url("${config.background}")`;
         dynamicBg.classList.add("show");
       } else {
+        dynamicBg.style.removeProperty("background-image");
         dynamicBg.classList.remove("show");
       }
     }
@@ -544,17 +548,24 @@
       return `cronica.html${server ? `#${server.hash}` : "#multiverse"}`;
     }
 
+    const EVENT_ART = {
+      birthday: "cumpleanos", anniversary: "relaciones-2-0", birth: "embarazos",
+      match: "inazuma-central", tournament: "copero-del-rol", story: "cronicas-del-rol",
+      session: "juegos", reminder: "recientes"
+    };
+
     function renderNextEvent(entries) {
       const next = entries[0];
+      const art = panelArt(`backgrounds/paneles/${EVENT_ART[next?.item.type] || "calendario-conectado"}.webp`);
       if (!next) {
-        nextEventCard.innerHTML = `<div class="next-copy"><small>Próximo acontecimiento</small><h3>No hay fechas futuras</h3><p>Añade una fecha desde el Calendario Conectado.</p></div><a class="pill-button" href="calendario.html" data-open-page="calendario-conectado">Abrir calendario</a>`;
+        nextEventCard.innerHTML = `${art}<div class="next-copy"><small>Próximo acontecimiento</small><h3>No hay fechas futuras</h3><p>Añade una fecha desde el Calendario Conectado.</p></div><a class="pill-button" href="calendario.html" data-open-page="calendario-conectado">Abrir calendario</a>`;
         return;
       }
       const [icon,type] = calendarMeta(next.item);
       const days = daysUntil(next.date);
       const month = formatHubDate(next.date,{month:"short"}).replace(".","");
       const countdown = days===0 ? "Hoy" : days===1 ? "Mañana" : `${days} días`;
-      nextEventCard.innerHTML = `<div class="next-date"><div class="date-tile"><strong>${next.date.getDate()}</strong><span>${escapeHTML(month)}</span></div><div class="next-copy"><small>${hubIcon(icon)} ${escapeHTML(type)}</small><h3>${escapeHTML(next.item.title)}</h3><p>${escapeHTML(next.item.note || "Próxima fecha del rol")}${next.item.time ? ` · ${escapeHTML(next.item.time)}` : ""}</p></div></div><div class="countdown">${escapeHTML(countdown)}<span>${formatHubDate(next.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</span></div>`;
+      nextEventCard.innerHTML = `${art}<div class="next-date"><div class="date-tile"><strong>${next.date.getDate()}</strong><span>${escapeHTML(month)}</span></div><div class="next-copy"><small>${hubIcon(icon)} ${escapeHTML(type)}</small><h3>${escapeHTML(next.item.title)}</h3><p>${escapeHTML(next.item.note || "Próxima fecha del rol")}${next.item.time ? ` · ${escapeHTML(next.item.time)}` : ""}</p></div></div><div class="countdown">${escapeHTML(countdown)}<span>${formatHubDate(next.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</span></div>`;
     }
 
     function renderUpcoming(entries) {
@@ -591,7 +602,7 @@
         const chronicleCount = chronicles.filter(item => item.universe===server.chronicle).length;
         const dateCount = calendar.filter(item => normalize(item.universe)===server.key).length;
         const characterCount = relations.characters.filter(item => normalize(item.universe)===server.key).length;
-        return `<a class="server-summary" data-server="${server.key}" href="cronica.html#${server.hash}" data-open-page="cronicas-del-rol"><div class="server-top"><strong>${escapeHTML(server.name)}</strong><span>${hubIcon(server.icon)}</span></div><div class="server-numbers"><div class="server-number"><strong>${chronicleCount}</strong><small>Crónicas</small></div><div class="server-number"><strong>${dateCount}</strong><small>Fechas</small></div><div class="server-number"><strong>${characterCount}</strong><small>Personajes</small></div></div></a>`;
+        return `<a class="server-summary illustrated" data-server="${server.key}" href="cronica.html#${server.hash}" data-open-page="cronicas-del-rol">${panelArt(CATEGORY_CONFIG[server.chronicle].background)}<div class="server-top"><strong>${escapeHTML(server.name)}</strong><span>${hubIcon(server.icon)}</span></div><div class="server-numbers"><div class="server-number"><strong>${chronicleCount}</strong><small>Crónicas</small></div><div class="server-number"><strong>${dateCount}</strong><small>Fechas</small></div><div class="server-number"><strong>${characterCount}</strong><small>Personajes</small></div></div></a>`;
       }).join("");
     }
 
@@ -636,14 +647,14 @@
 
     function renderCategoryLauncher() {
       const worlds = [
-        { name: "Dragon Ball", id: "dragonball", icon: "orbit", subtitle: "El poder de tu historia", description: "Guerreros, linajes y leyendas por escribir.", image: "backgrounds/namek.png" },
-        { name: "Inazuma Eleven", id: "inazuma", icon: "bolt", subtitle: "El próximo partido empieza aquí", description: "Equipos, técnicas y sueños sobre el campo.", image: "backgrounds/IEW.jpg" },
-        { name: "Pokémon", id: "pokemon", icon: "compass", subtitle: "Etruria te espera", description: "Entrenadores, compañeros y nuevos caminos.", image: "Pokemon/Mapa/Etruria.png" }
+        { name: "Dragon Ball", id: "dragonball", icon: "orbit", subtitle: "El poder de tu historia", description: "Guerreros, linajes y leyendas por escribir." },
+        { name: "Inazuma Eleven", id: "inazuma", icon: "bolt", subtitle: "El próximo partido empieza aquí", description: "Equipos, técnicas y sueños sobre el campo." },
+        { name: "Pokémon", id: "pokemon", icon: "compass", subtitle: "Etruria te espera", description: "Entrenadores, compañeros y nuevos caminos." }
       ];
       categoryGrid.innerHTML = worlds.map((world, index) => {
         const count = ENRICHED_PAGES.filter(page => page.category === world.name && !page.disabled).length;
         return `<button class="category-card world-card ${state.category === world.name ? "active" : ""}" type="button" data-world="${world.id}" data-launch-category="${world.name}" aria-pressed="${state.category === world.name}">
-          <img class="world-image" src="${world.image}" alt="" fetchpriority="high">
+          <img class="world-image" src="${CATEGORY_CONFIG[world.name].background}" alt="">
           <span class="world-top"><span class="world-symbol">${hubIcon(world.icon)}</span><span>0${index + 1} / UNIVERSO</span></span>
           <span class="world-copy"><small>${world.subtitle}</small><strong>${world.name}</strong><span class="world-description">${world.description}</span></span>
           <span class="world-bottom"><span>${count} páginas para explorar</span><span class="world-arrow">${hubIcon('arrow')}</span></span>
@@ -653,7 +664,7 @@
 
     function renderQuickLinks() {
       quickLinks.innerHTML = QUICK_LINK_TITLES.map(title => ENRICHED_PAGES.find(page => page.title === title)).filter(Boolean).map(page => `
-        <a class="quick-link" href="${escapeHTML(page.url)}" data-open-page="${page.id}" data-page-id="${page.id}">${hubIcon(page.emoji)} ${escapeHTML(page.title)}</a>
+        <a class="quick-link illustrated" href="${escapeHTML(page.url)}" data-open-page="${page.id}" data-page-id="${page.id}">${panelArt(page.artwork)}<span>${hubIcon(page.emoji)} ${escapeHTML(page.title)}</span></a>
       `).join("");
     }
 
@@ -668,15 +679,18 @@
       const favoritePages = ENRICHED_PAGES.filter(page => favs.includes(page.id)).slice(0, 5);
       const recentPages = getHistory().map(entry => ({ ...entry, page:ENRICHED_PAGES.find(page => page.id===entry.id) })).filter(entry => entry.page).slice(0,5);
       dashboard.innerHTML = `
-        <article class="dashboard-card">
+        <article class="dashboard-card illustrated">
+          ${panelArt("backgrounds/paneles/recientes.webp")}
           <h2>${hubIcon("clock")}Continuar donde lo dejaste</h2>
           <div class="mini-list">${recentPages.length ? recentPages.map(entry => `<a class="mini-row" href="${escapeHTML(entry.page.url)}" data-open-page="${entry.page.id}"><span>${hubIcon(entry.page.emoji)} ${escapeHTML(entry.page.title)}</span><span>${formatHubDate(new Date(entry.at),{day:"2-digit",month:"short"})}</span></a>`).join("") : `<div class="mini-row"><span>Abre una página para iniciar el historial</span><span>Nuevo</span></div>`}</div>
         </article>
-        <article class="dashboard-card">
+        <article class="dashboard-card illustrated">
+          ${panelArt("backgrounds/paneles/mas-usadas.webp")}
           <h2>${hubIcon("chart")}Más utilizadas</h2>
           <div class="mini-list">${mostUsed.length ? mostUsed.map(page => `<a class="mini-row" href="${escapeHTML(page.url)}" data-open-page="${page.id}"><span>${hubIcon(page.emoji)} ${escapeHTML(page.title)}</span><span>${page.visits} visitas</span></a>`).join("") : `<div class="mini-row"><span>Aún no hay visitas guardadas</span><span>0</span></div>`}</div>
         </article>
-        <article class="dashboard-card">
+        <article class="dashboard-card illustrated">
+          ${panelArt("backgrounds/paneles/favoritos.webp")}
           <h2>${hubIcon("heart")}Tus favoritos</h2>
           <div class="mini-list">${favoritePages.length ? favoritePages.map(page => `<a class="mini-row" href="${escapeHTML(page.url)}" data-open-page="${page.id}"><span>${hubIcon(page.emoji)} ${escapeHTML(page.title)}</span><span>Abrir</span></a>`).join("") : `<div class="mini-row"><span>Guarda tus páginas favoritas</span><span>Vacío</span></div>`}</div>
         </article>
@@ -699,20 +713,24 @@
             <div class="section-title"><h2>${escapeHTML(category)}</h2><span>${groupPages.length} página${groupPages.length === 1 ? "" : "s"}</span></div>
             <div class="grid">
               ${groupPages.map(page => `
-                <article class="section-card ${statusClass(page.status)}" data-page-id="${page.id}">
+                <article class="section-card illustrated ${statusClass(page.status)}" data-page-id="${page.id}">
+                  ${panelArt(page.artwork)}
                   <div>
                     <div class="card-top">
                       <div class="icon">${hubIcon(page.emoji)}</div>
                       <div class="card-actions">
                         <button class="fav-btn" type="button" data-fav-page="${page.id}" aria-label="${favs.includes(page.id) ? "Quitar de" : "Añadir a"} favoritos: ${escapeHTML(page.title)}" aria-pressed="${favs.includes(page.id)}">${hubIcon(favs.includes(page.id) ? "heartFilled" : "heart")}</button>
-                        ${page.status ? `<span class="tag ${statusClass(page.status)}">${escapeHTML(page.status)}</span>` : `<span class="tag">${escapeHTML(page.category)}</span>`}
+                        ${page.status ? `<span class="tag ${statusClass(page.status)}">${escapeHTML(page.status)}</span>` : ""}
+                        ${!page.status && category === "⭐ Favoritos" ? `<span class="tag">${escapeHTML(page.category)}</span>` : ""}
                       </div>
                     </div>
                     <h3>${escapeHTML(page.title)}</h3>
                     <p>${escapeHTML(page.description)}</p>
-                    <div class="usage">${hubIcon("eye")} ${visits[page.id] || 0} visitas guardadas</div>
                   </div>
-                  <a class="card-link ${page.disabled ? "disabled" : ""}" href="${page.disabled ? "#" : escapeHTML(page.url)}" data-open-page="${page.id}">${page.disabled ? "Próximamente" : "Abrir página"} <span>→</span></a>
+                  <div class="card-foot">
+                    <span class="usage">${hubIcon("eye")} ${visits[page.id] || 0} ${visits[page.id] === 1 ? "visita" : "visitas"}</span>
+                    <a class="card-link ${page.disabled ? "disabled" : ""}" href="${page.disabled ? "#" : escapeHTML(page.url)}" data-open-page="${page.id}">${page.disabled ? "Próximamente" : "Abrir página"} ${hubIcon("arrow")}</a>
+                  </div>
                 </article>
               `).join("")}
             </div>
@@ -782,9 +800,9 @@
     });
 
     searchInput.addEventListener("input", event => { state.query = event.target.value; document.body.classList.toggle("hub-searching", !!state.query.trim()); renderPages(); renderGlobalSearch(); });
-    activityBtn.addEventListener("click", () => document.getElementById("activityCenter").scrollIntoView({behavior:"smooth",block:"start"}));
+    activityBtn.addEventListener("click", () => document.getElementById("activityCenter").scrollIntoView());
     themeBtn.addEventListener("click", () => { const isLight = document.body.classList.contains("light"); localStorage.setItem(LS.theme, isLight ? "dark" : "light"); applyTheme(); });
-    achievementsBtn.addEventListener("click", () => { achievementsPanel.classList.toggle("open"); if (achievementsPanel.classList.contains("open")) achievementsPanel.scrollIntoView({behavior:"smooth",block:"start"}); });
+    achievementsBtn.addEventListener("click", () => { achievementsPanel.classList.toggle("open"); if (achievementsPanel.classList.contains("open")) achievementsPanel.scrollIntoView(); });
     quoteBtn.addEventListener("click", showRandomQuote);
     resetBgBtn.addEventListener("click", resetVisualTheme);
 
@@ -804,7 +822,7 @@
         document.body.classList.remove("hub-searching");
         render();
         applyVisualTheme(CATEGORY_CONFIG[state.category] || CATEGORY_CONFIG.General);
-        document.getElementById("pageCatalog").scrollIntoView({ behavior:"smooth", block:"start" });
+        document.getElementById("pageCatalog").scrollIntoView();
         return;
       }
       const favBtn = event.target.closest("[data-fav-page]");
@@ -813,8 +831,13 @@
       if (openLink && !openLink.classList.contains("disabled")) registerVisit(openLink.dataset.openPage);
     });
 
-    document.addEventListener("mouseover", event => {
+    // El desplazamiento al archivo no debe cambiar el fondo bajo el cursor quieto.
+    let previewCard = null;
+    document.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch") return;
       const card = event.target.closest("[data-page-id]");
+      if (card === previewCard) return;
+      previewCard = card;
       if (!card) return;
       const page = ENRICHED_PAGES.find(item => item.id === card.dataset.pageId);
       if (page) applyVisualTheme(page);

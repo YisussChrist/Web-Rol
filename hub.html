@@ -7,10 +7,11 @@
   <meta name="description" content="Centro de control del RP: personajes, cronología, relaciones, calendarios, archivos y juegos.">
   <title>RP HUB 2.0 — Centro de control</title>
   <link rel="stylesheet" href="assets/css/hub.css">
-  <link rel="stylesheet" href="assets/css/hub-refresh.css?v=20261107-final2">
+  <link rel="preload" as="image" href="backgrounds/hub.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/hub-refresh.css?v=20261213-paneles">
 </head>
 <body>
-  <div class="dynamic-bg" id="dynamicBg"></div>
+  <div class="dynamic-bg" id="dynamicBg" aria-hidden="true"></div>
   <main class="shell">
     <nav class="topbar" aria-label="Navegación superior">
       <a class="brand" href="#" aria-label="RP HUB, inicio"><span class="brand-badge" data-hub-icon="orbit"></span><span>RP<span class="brand-light">HUB</span><small>TUS MUNDOS, CONECTADOS</small></span></a>
@@ -65,10 +66,22 @@
         <div class="command-actions"><a class="pill-button" href="calendario.html" data-open-page="calendario-conectado">Abrir agenda</a><a class="pill-button" href="cronica.html" data-open-page="cronicas-del-rol">Nueva crónica</a></div>
       </div>
       <div class="command-grid">
-        <article class="live-card next-event-card" id="nextEventCard"></article>
-        <article class="live-card"><h3><span data-hub-icon="calendar"></span>Próximos 7 días</h3><div class="feed-list" id="upcomingFeed"></div></article>
-        <article class="live-card"><h3><span data-hub-icon="book"></span>Últimas crónicas</h3><div class="feed-list" id="chronicleFeed"></div></article>
-        <article class="live-card"><h3><span data-hub-icon="heart"></span>Últimos vínculos</h3><div class="feed-list" id="relationshipFeed"></div></article>
+        <article class="live-card illustrated next-event-card" id="nextEventCard"></article>
+        <article class="live-card illustrated">
+          <img class="panel-art" src="backgrounds/paneles/calendario-conectado.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          <h3><span data-hub-icon="calendar"></span>Próximos 7 días</h3>
+          <div class="feed-list" id="upcomingFeed"></div>
+        </article>
+        <article class="live-card illustrated">
+          <img class="panel-art" src="backgrounds/paneles/cronicas-del-rol.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          <h3><span data-hub-icon="book"></span>Últimas crónicas</h3>
+          <div class="feed-list" id="chronicleFeed"></div>
+        </article>
+        <article class="live-card illustrated">
+          <img class="panel-art" src="backgrounds/paneles/relaciones-2-0.webp" alt="" loading="lazy" decoding="async" fetchpriority="low">
+          <h3><span data-hub-icon="heart"></span>Últimos vínculos</h3>
+          <div class="feed-list" id="relationshipFeed"></div>
+        </article>
       </div>
       <div class="draft-alert" id="draftAlert" hidden></div>
       <div class="server-overview" id="serverOverview"></div>
@@ -111,6 +124,6 @@
   <script src="relaciones-datos.js"></script>
   <script src="calendario-datos.js"></script>
   <script src="assets/js/hub-icons.js?v=20261107-final"></script>
-  <script src="assets/js/hub.js?v=20261107-final"></script>
+  <script src="assets/js/hub.js?v=20261213-paneles"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Beta del juego de cartas online de Inazuma para dos jugadores. Su historia continúa en construcción."
+      content="Juego de cartas de Inazuma para dos. Forma un mazo con los personajes del rol y encadena sus supertécnicas combinadas."
     />
     <title>Duelo de Resonancia | Web-Rol</title>
     <link rel="stylesheet" href="styles.css" />
@@ -27,32 +27,27 @@
     <main>
       <section class="screen lobby-screen" id="lobby-screen" aria-labelledby="game-title">
         <div class="hero-copy">
-          <p class="eyebrow">Beta abierta · reglas en evolución</p>
-          <h1 id="game-title">Inazuma: Duelo de Resonancia</h1>
-          <p class="lead">
-            Los futbolistas del rol llegan al terreno de juego. Combina jugadores, recibe el apoyo
-            de tus gerentes y aprovecha al entrenador que te toque para dejar la moral rival a cero.
-            Esta primera Beta ya es jugable, aunque su historia todavía está en construcción.
-          </p>
-
-          <aside class="academy-callout" id="first-time-guide" aria-label="Ayuda para nuevos jugadores">
-            <div class="academy-ball" aria-hidden="true">⚽</div>
-            <div>
-              <span class="academy-label">¿Es tu primer partido?</span>
-              <h2>Aprende las reglas en dos minutos</h2>
-              <p>Objetivo, turnos, tipos de carta y un ejemplo de ataque explicado paso a paso.</p>
+          <p class="eyebrow competition-label">Inazuma Eleven · Juego de cartas del rol</p>
+          <h1 id="game-title">Duelo de <span>Resonancia</span></h1>
+          <p class="lead">Elige doce cartas. Combina a los compañeros que dominan una supertécnica juntos y lleva la moral rival a cero.</p>
+          <div class="playbook-showcase" aria-label="Supertécnicas destacadas">
+            <div class="feature-cards" id="feature-cards"></div>
+            <div class="feature-caption">
+              <div aria-live="polite">
+                <small>Supertécnica combinada</small>
+                <h2 id="feature-name">Fuego Absoluto</h2>
+                <p id="feature-effect"></p>
+              </div>
+              <div class="feature-switch">
+                <button type="button" id="prev-play" aria-label="Ver combinada anterior">←</button>
+                <button type="button" id="next-play" aria-label="Ver combinada siguiente">→</button>
+              </div>
             </div>
-            <button class="academy-button rules-trigger" type="button">Ver guía visual</button>
-          </aside>
-
-          <div class="lore-note">
-            <strong>Beta 0.3:</strong> comienza con diez cartas —incluidos varios atacantes—, completa
-            desafíos para descubrir otras veintidós y construye tu equipo entre veintiocho futbolistas y cuatro gerentes.
           </div>
         </div>
 
         <div class="lobby-panel" aria-label="Acceso a la partida">
-          <p class="panel-step">1 · Identifícate</p>
+          <h2 class="room-title">Jugar un duelo</h2>
           <label for="player-name">Tu nombre</label>
           <input id="player-name" maxlength="24" autocomplete="nickname" placeholder="Por ejemplo, Jesús" />
 
@@ -76,7 +71,7 @@
           <small id="room-help">Tu amigo te enviará un código de seis caracteres.</small>
 
           <button class="demo-button" id="local-demo" type="button">
-            Probar una partida en este dispositivo
+            Jugar dos en este dispositivo
           </button>
           <button class="notebook-lobby-button notebook-trigger" type="button">
             <span aria-hidden="true">📓</span>
@@ -92,10 +87,10 @@
           <div>
             <p class="eyebrow">Archivo privado del club</p>
             <h1 id="notebook-title">Cuaderno Secreto de Zuolos</h1>
-            <p>Investiga las cartas, supera desafíos y forma un mazo con afinidades que encajen con tu estilo. La historia del torneo sigue en construcción.</p>
+            <p>Busca un jugador o una supertécnica. Cada ficha muestra con quién puedes combinarla y cómo conseguirla.</p>
           </div>
           <div class="collection-progress" aria-live="polite">
-            <strong id="collection-count">10/32</strong>
+            <strong id="collection-count">—</strong>
             <span>cartas descubiertas</span>
             <div><i id="collection-progress-bar"></i></div>
           </div>
@@ -108,9 +103,13 @@
 
         <section class="notebook-panel" id="collection-panel" aria-labelledby="collection-tab">
           <div class="notebook-section-heading">
-            <div><span class="board-kicker">Expedientes del rol</span><h2>Cartas conocidas</h2></div>
-            <p>Las cartas bloqueadas muestran la pista exacta para conseguirlas.</p>
+            <h2>Plantilla del rol</h2>
+            <div class="roster-filters">
+              <label>Buscar<input type="search" id="roster-query" placeholder="Jugador, equipo o técnica" /></label>
+              <label>Mostrar<select id="roster-filter"><option value="all">Todas las cartas</option><option value="owned">Mis cartas</option><option value="locked">Pendientes</option><option value="combo">Con combinada</option><option value="new">Nuevos fichajes</option></select></label>
+            </div>
           </div>
+          <p id="roster-results" class="roster-results" role="status"></p>
           <div class="notebook-grid" id="notebook-grid"></div>
           <div class="coach-collection-heading">
             <div><span class="board-kicker">Licencias de entrenador</span><h2>Fuera del mazo</h2></div>
@@ -260,6 +259,11 @@
         </div>
         </div>
 
+        <section class="play-trail" aria-labelledby="trail-title">
+          <div><h3 id="trail-title">Tu jugada combinada</h3><span id="trail-cards"></span></div>
+          <p id="trail-hint" aria-live="polite"></p>
+        </section>
+
         <section class="hand-section" aria-labelledby="hand-title">
           <div class="hand-heading">
             <div>
@@ -296,7 +300,7 @@
         <a href="#guide-affinity">Afinidad</a>
         <a href="#guide-talents">Talentos</a>
         <a href="#guide-support">Apoyos</a>
-        <a href="#guide-evolution">Mejoras futuras</a>
+        <a href="#guide-teamplay">Combinadas</a>
         <a href="#guide-collection">Cuaderno</a>
       </nav>
 
@@ -432,21 +436,17 @@
               <article><span aria-hidden="true">📋</span><div><strong>Gerentes</strong><p>Leii, Mikan, Wang y Miu son cartas de apoyo. Buscan cartas, curan, preparan combinaciones o transforman la función de tu mano.</p></div></article>
               <article><span aria-hidden="true">🎓</span><div><strong>Entrenador aleatorio</strong><p>Kurumi, Xavier, Code, Diamond, Waru o Dark dirigirán tu equipo. Cada uno posee una habilidad diferente.</p></div></article>
             </div>
-            <p class="guide-note">Los entrenadores no entran en el mazo. Su habilidad no consume energía y solo puede utilizarse una vez durante tu turno.</p>
+            <p class="guide-note">Los entrenadores no entran en el mazo. Su habilidad no consume energía y solo puede utilizarse una vez por partida, durante tu turno.</p>
           </div>
         </section>
 
-        <section class="guide-section" id="guide-evolution">
+        <section class="guide-section" id="guide-teamplay">
           <span class="guide-step">08</span>
           <div>
-            <p class="guide-kicker">Función futura · en construcción</p>
-            <h3>Las versiones mejoradas llegarán después de la Beta</h3>
-            <div class="evolution-demo">
-              <div class="evolution-card base"><span>Normal</span><strong>Renzu Itō</strong><small>Orgullo Ígneo</small></div>
-              <span class="evolution-arrow" aria-hidden="true">＋ →</span>
-              <div class="evolution-card awakened"><span>Próximamente</span><strong>Renzu Itō</strong><small>Versión mejorada</small></div>
-            </div>
-            <p>Las cartas despertadas no forman parte de esta primera Beta. Cuando se incorporen, exigirán jugar antes su versión base.</p>
+            <p class="guide-kicker">Supertécnicas del rol</p>
+            <h3>Juega a los compañeros seguidos</h3>
+            <p>Con el mazo inicial puedes jugar a <strong>Renzu y Mavuika</strong> en cualquier orden. La segunda carta activa <strong>Fuego Absoluto</strong> y suma 2 al ataque. Lidia y Candace levantan el <strong>Muro Duo-Sen</strong> y suman 3 a tu defensa.</p>
+            <p>Solo cuentan tus cartas, incluidas las gerentes. Pasar de turno conserva la secuencia. Intercalar otra carta la cambia. Los tríos requieren tres compañeros distintos seguidos y tienen prioridad sobre las parejas.</p>
           </div>
         </section>
 
@@ -455,7 +455,7 @@
           <div>
             <p class="guide-kicker">Colección y mazos</p>
             <h3>Tu equipo crece al jugar</h3>
-            <p>El <strong>Cuaderno Secreto de Zuolos</strong> reúne todas las cartas conocidas. Cumple los desafíos de las cartas ocultas para desbloquearlas.</p>
+            <p>El <strong>Cuaderno Secreto de Zuolos</strong> reúne todas las cartas conocidas. Consulta el desafío de cada fichaje y complétalo para añadirlo a tu mazo.</p>
             <div class="staff-guide-grid">
               <article><span aria-hidden="true">📓</span><div><strong>Enciclopedia</strong><p>Consulta estadísticas, efectos y la pista de cada desbloqueo.</p></div></article>
               <article><span aria-hidden="true">🃏</span><div><strong>Tu mazo</strong><p>Lleva 12 cartas, máximo 2 copias, al menos 6 diferentes, 4 ofensivas y 4 defensivas.</p></div></article>

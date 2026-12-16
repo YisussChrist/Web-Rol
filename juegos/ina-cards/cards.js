@@ -1,3 +1,5 @@
+import { SIGNINGS } from "./fichajes.js";
+
 export const CARDS = [
   {
     id: "irene-villa",
@@ -746,6 +748,7 @@ export const CARDS = [
     tip: "Guárdalo para retrasar una habilidad decisiva de Xavier, Diamond, Code o Kurumi.",
     quote: "¿Seguro que esa era la orden del entrenador?",
   },
+  ...SIGNINGS,
 ];
 
 export const COACHES = [
@@ -843,15 +846,16 @@ export const STARTER_UNLOCKS = [
   "natsu-dragneel",
   "nalu-tanaka",
   "shiro-harukawa",
+  ...SIGNINGS.filter((card) => !card.challenge).map((card) => card.id),
 ];
 
 export const STARTER_DECK = [
   "irene-villa",
   "jeanne-darc",
-  "jeanne-darc",
+  "lidia-foster",
   "riko-wingate",
   "mavuika-heartless",
-  "mavuika-heartless",
+  "candace-foster",
   "renzu-ito",
   "natsu-dragneel",
   "nalu-tanaka",

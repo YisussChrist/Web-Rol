@@ -1662,11 +1662,11 @@ window.CALENDAR_EVENTS = [
     "day": 25,
     "month": 8,
     "year": null,
-    "age": 31,
+    "age": 20,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de David Martínez. Cumple 31 años.",
+    "note": "Cumpleaños de David Martínez.",
     "link": "",
     "priority": "normal"
   },
@@ -1676,11 +1676,11 @@ window.CALENDAR_EVENTS = [
     "day": 6,
     "month": 5,
     "year": null,
-    "age": 8418,
+    "age": 8420,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Jibril Hellsdothir. Cumple 8418 años.",
+    "note": "Cumpleaños de Jibril Hellsdothir.",
     "link": "",
     "priority": "normal"
   },
@@ -1690,11 +1690,11 @@ window.CALENDAR_EVENTS = [
     "day": 28,
     "month": 5,
     "year": null,
-    "age": 21,
+    "age": 23,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Izuna Hatsuse. Cumple 21 años.",
+    "note": "Cumpleaños de Izuna Hatsuse.",
     "link": "",
     "priority": "normal"
   },
@@ -1707,9 +1707,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Waru.",
+    "note": "Cumpleaños de Waru Shintarou.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-132",
@@ -1717,11 +1718,11 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 4,
     "year": null,
-    "age": 31,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Garou Silverfang. Cumple 31 años.",
+    "note": "Cumpleaños de Garou Silverfang.",
     "link": "",
     "priority": "normal"
   },
@@ -1734,9 +1735,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Zafir.",
+    "note": "Cumpleaños de Zafir Midori.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-134",
@@ -1744,11 +1746,11 @@ window.CALENDAR_EVENTS = [
     "day": 27,
     "month": 7,
     "year": null,
-    "age": 2221,
+    "age": 2223,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Shuvi Karashina. Cumple 2221 años.",
+    "note": "Cumpleaños de Shuvi Karashina.",
     "link": "",
     "priority": "normal"
   },
@@ -1758,27 +1760,30 @@ window.CALENDAR_EVENTS = [
     "day": 19,
     "month": 12,
     "year": null,
-    "age": 33,
+    "age": 35,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Gogo Karashina. Cumple 33 años.",
+    "note": "Cumpleaños de Gogo Karashina.",
     "link": "",
     "priority": "normal"
   },
   {
     "id": "calendar-136",
-    "title": "Sawa Yamuchi",
+    "title": "Sawa Yamauchi",
     "day": 13,
     "month": 11,
     "year": null,
-    "age": 25,
+    "age": 27,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Sawa Yamuchi. Cumple 25 años.",
+    "note": "Cumpleaños de Sawa Yamauchi.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Sawa Yamuchi"
+    ]
   },
   {
     "id": "calendar-137",
@@ -1786,11 +1791,11 @@ window.CALENDAR_EVENTS = [
     "day": 10,
     "month": 9,
     "year": null,
-    "age": 41,
+    "age": 43,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Feixiao Hatsuse. Cumple 41 años.",
+    "note": "Cumpleaños de Feixiao Hatsuse.",
     "link": "",
     "priority": "normal"
   },
@@ -1800,11 +1805,11 @@ window.CALENDAR_EVENTS = [
     "day": 16,
     "month": 1,
     "year": null,
-    "age": 2811,
+    "age": 2813,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Skadi Dragenfelt. Cumple 2811 años.",
+    "note": "Cumpleaños de Skadi Dragenfelt.",
     "link": "",
     "priority": "normal"
   },
@@ -1814,26 +1819,30 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 10,
     "year": null,
-    "age": 31,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Ryuko Matoi. Cumple 31 años.",
+    "note": "Cumpleaños de Ryuko Matoi.",
     "link": "",
     "priority": "normal"
   },
   {
     "id": "calendar-140",
-    "title": "Killua Zoldyck",
+    "title": "Killua Zaoldyeck",
     "day": 7,
     "month": 7,
     "year": null,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Plasma.",
+    "note": "Cumpleaños de Killua Zaoldyeck.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Killua Zoldyck"
+    ],
+    "age": null
   },
   {
     "id": "calendar-141",
@@ -1841,11 +1850,11 @@ window.CALENDAR_EVENTS = [
     "day": 1,
     "month": 1,
     "year": null,
-    "age": 259,
+    "age": 261,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Yoruichi Shihouin. Cumple 259 años.",
+    "note": "Cumpleaños de Yoruichi Shihouin.",
     "link": "",
     "priority": "normal"
   },
@@ -1855,11 +1864,11 @@ window.CALENDAR_EVENTS = [
     "day": 18,
     "month": 1,
     "year": null,
-    "age": 31,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Scar. Cumple 31 años.",
+    "note": "Cumpleaños de Scar.",
     "link": "",
     "priority": "normal"
   },
@@ -1869,11 +1878,11 @@ window.CALENDAR_EVENTS = [
     "day": 11,
     "month": 1,
     "year": null,
-    "age": 27,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Shoto Todoroki. Cumple 27 años.",
+    "note": "Cumpleaños de Shoto Todoroki.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -1883,11 +1892,11 @@ window.CALENDAR_EVENTS = [
     "day": 28,
     "month": 10,
     "year": null,
-    "age": 29,
+    "age": 31,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kurokami Medaka. Cumple 29 años.",
+    "note": "Cumpleaños de Kurokami Medaka.",
     "link": "",
     "priority": "normal"
   },
@@ -1897,11 +1906,11 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 4,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kaoruko Awata. Cumple 28 años.",
+    "note": "Cumpleaños de Kaoruko Awata.",
     "link": "",
     "priority": "normal"
   },
@@ -1911,11 +1920,11 @@ window.CALENDAR_EVENTS = [
     "day": 10,
     "month": 11,
     "year": null,
-    "age": 27,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Hakuryuu Ren. Cumple 27 años.",
+    "note": "Cumpleaños de Hakuryuu Ren.",
     "link": "",
     "priority": "normal"
   },
@@ -1925,11 +1934,11 @@ window.CALENDAR_EVENTS = [
     "day": 1,
     "month": 1,
     "year": null,
-    "age": 30,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Juri Han. Cumple 30 años.",
+    "note": "Cumpleaños de Juri Han.",
     "link": "",
     "priority": "normal"
   },
@@ -1939,11 +1948,11 @@ window.CALENDAR_EVENTS = [
     "day": 16,
     "month": 1,
     "year": null,
-    "age": 29,
+    "age": 31,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Khrome Ryugu. Cumple 29 años.",
+    "note": "Cumpleaños de Khrome Ryugu.",
     "link": "",
     "priority": "normal"
   },
@@ -1967,11 +1976,11 @@ window.CALENDAR_EVENTS = [
     "day": 18,
     "month": 4,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Mei Hatsume. Cumple 28 años.",
+    "note": "Cumpleaños de Mei Hatsume.",
     "link": "",
     "priority": "normal"
   },
@@ -1981,11 +1990,11 @@ window.CALENDAR_EVENTS = [
     "day": 27,
     "month": 3,
     "year": null,
-    "age": 30,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Shiva Kane. Cumple 30 años.",
+    "note": "Cumpleaños de Shiva Kane.",
     "link": "",
     "priority": "normal"
   },
@@ -1995,11 +2004,11 @@ window.CALENDAR_EVENTS = [
     "day": 3,
     "month": 4,
     "year": null,
-    "age": 26,
+    "age": 28,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Zenos Shochiku. Cumple 26 años.",
+    "note": "Cumpleaños de Zenos Shochiku.",
     "link": "",
     "priority": "normal"
   },
@@ -2012,9 +2021,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Zeo.",
+    "note": "Cumpleaños de Zeo Thorzeus.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-154",
@@ -2025,9 +2035,14 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Zelda.",
+    "note": "Cumpleaños de Zelda Hellsdothir.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Zelda Hellsdótir"
+    ],
+    "mentalAge": 3000,
+    "age": 3000
   },
   {
     "id": "calendar-155",
@@ -2038,9 +2053,11 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kinboshi.",
+    "note": "Cumpleaños de Kinboshi Shintarou.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 2036,
+    "age": 27
   },
   {
     "id": "calendar-156",
@@ -2048,13 +2065,14 @@ window.CALENDAR_EVENTS = [
     "day": 7,
     "month": 12,
     "year": null,
-    "age": 20,
+    "age": 35,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Freyja Kane. Cumple 20 años.",
+    "note": "Cumpleaños de Freyja Kane.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 35
   },
   {
     "id": "calendar-157",
@@ -2062,13 +2080,17 @@ window.CALENDAR_EVENTS = [
     "day": 25,
     "month": 11,
     "year": null,
-    "age": 21,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Billy Kid. Cumple 21 años.",
+    "note": "Cumpleaños de Billy Kid (Henry McArthur).",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Billy Kid / Henry McArthur"
+    ],
+    "mentalAge": 93
   },
   {
     "id": "calendar-158",
@@ -2076,13 +2098,14 @@ window.CALENDAR_EVENTS = [
     "day": 16,
     "month": 1,
     "year": null,
-    "age": 31,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Alma Azkaban. Cumple 31 años.",
+    "note": "Cumpleaños de Alma Azkaban.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 35
   },
   {
     "id": "calendar-159",
@@ -2090,11 +2113,11 @@ window.CALENDAR_EVENTS = [
     "day": 28,
     "month": 6,
     "year": null,
-    "age": 20,
+    "age": 41,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kael Kane. Cumple 20 años.",
+    "note": "Cumpleaños de Kael Kane.",
     "link": "",
     "priority": "normal"
   },
@@ -2104,11 +2127,11 @@ window.CALENDAR_EVENTS = [
     "day": 5,
     "month": 1,
     "year": null,
-    "age": 32,
+    "age": 34,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Lancelot Tsukue. Cumple 32 años.",
+    "note": "Cumpleaños de Lancelot Tsukue.",
     "link": "",
     "priority": "normal"
   },
@@ -2118,11 +2141,11 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 8,
     "year": null,
-    "age": 19,
+    "age": 31,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Hak Aethereon. Cumple 19 años.",
+    "note": "Cumpleaños de Hak Aethereon.",
     "link": "",
     "priority": "normal"
   },
@@ -2132,26 +2155,30 @@ window.CALENDAR_EVENTS = [
     "day": 6,
     "month": 12,
     "year": null,
-    "age": 26,
+    "age": 39,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Tao Saotome. Cumple 26 años.",
+    "note": "Cumpleaños de Tao Saotome.",
     "link": "",
     "priority": "normal"
   },
   {
     "id": "calendar-163",
-    "title": "Albedo Dautherelle",
+    "title": "Albedo Dauthrelle",
     "day": 13,
     "month": 9,
     "year": null,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Albedo.",
+    "note": "Cumpleaños de Albedo Dauthrelle.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Albedo Dautherelle"
+    ],
+    "age": 3104
   },
   {
     "id": "calendar-164",
@@ -2159,11 +2186,11 @@ window.CALENDAR_EVENTS = [
     "day": 4,
     "month": 5,
     "year": null,
-    "age": 21,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Cheelai. Cumple 21 años.",
+    "note": "Cumpleaños de Cheelai.",
     "link": "",
     "priority": "normal"
   },
@@ -2173,13 +2200,14 @@ window.CALENDAR_EVENTS = [
     "day": 31,
     "month": 1,
     "year": null,
-    "age": 20,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Roxy Migurdia. Cumple 20 años.",
+    "note": "Cumpleaños de Roxy Migurdia.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 40
   },
   {
     "id": "calendar-166",
@@ -2187,11 +2215,11 @@ window.CALENDAR_EVENTS = [
     "day": 5,
     "month": 3,
     "year": null,
-    "age": 21,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Baiken Tatakai. Cumple 21 años.",
+    "note": "Cumpleaños de Baiken Tatakai.",
     "link": "",
     "priority": "normal"
   },
@@ -2201,11 +2229,11 @@ window.CALENDAR_EVENTS = [
     "day": 12,
     "month": 12,
     "year": null,
-    "age": 26,
+    "age": 28,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Jin Mori. Cumple 26 años.",
+    "note": "Cumpleaños de Jin Mori.",
     "link": "",
     "priority": "normal"
   },
@@ -2218,9 +2246,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Grimmjow.",
+    "note": "Cumpleaños de Grimmjow Jaegerjaquez.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-169",
@@ -2231,22 +2260,27 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Tier.",
+    "note": "Cumpleaños de Tier Harribel.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-170",
-    "title": "Mikado Akira",
+    "title": "Akira Mikado",
     "day": 22,
     "month": 1,
     "year": null,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Mikado.",
+    "note": "Cumpleaños de Akira Mikado.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Mikado Akira"
+    ],
+    "age": null
   },
   {
     "id": "calendar-171",
@@ -2254,11 +2288,11 @@ window.CALENDAR_EVENTS = [
     "day": 8,
     "month": 7,
     "year": null,
-    "age": 15,
+    "age": 17,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Changli Lawrence. Cumple 15 años.",
+    "note": "Cumpleaños de Changli Lawrence.",
     "link": "",
     "priority": "normal"
   },
@@ -2271,23 +2305,27 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Zani.",
+    "note": "Cumpleaños de Zani Diabolos.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-173",
-    "title": "Kuusetsu Dautherelle",
+    "title": "Kuusetsu Dauthrelle",
     "day": 25,
     "month": 3,
     "year": null,
-    "age": 9,
+    "age": 11,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kuusetsu Dautherelle. Cumple 9 años.",
+    "note": "Cumpleaños de Kuusetsu Dauthrelle.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Kuusetsu Dautherelle"
+    ]
   },
   {
     "id": "calendar-174",
@@ -2295,11 +2333,11 @@ window.CALENDAR_EVENTS = [
     "day": 10,
     "month": 7,
     "year": null,
-    "age": 26,
+    "age": 28,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Arthur Boyle. Cumple 26 años.",
+    "note": "Cumpleaños de Arthur Boyle.",
     "link": "",
     "priority": "normal"
   },
@@ -2309,27 +2347,30 @@ window.CALENDAR_EVENTS = [
     "day": 21,
     "month": 3,
     "year": null,
-    "age": 15,
+    "age": 17,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Rai Komazawa. Cumple 15 años.",
+    "note": "Cumpleaños de Rai Komazawa.",
     "link": "",
     "priority": "normal"
   },
   {
     "id": "calendar-176",
-    "title": "Yuno Grinberryal",
+    "title": "Yuno Grinberryall",
     "day": 4,
     "month": 10,
     "year": null,
-    "age": 31,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Yuno Grinberryal. Cumple 31 años.",
+    "note": "Cumpleaños de Yuno Grinberryall.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Yuno Grinberryal"
+    ]
   },
   {
     "id": "calendar-177",
@@ -2337,11 +2378,11 @@ window.CALENDAR_EVENTS = [
     "day": 25,
     "month": 4,
     "year": null,
-    "age": 9,
+    "age": 11,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Dax Aethereon. Cumple 9 años.",
+    "note": "Cumpleaños de Dax Aethereon.",
     "link": "",
     "priority": "normal"
   },
@@ -2351,11 +2392,11 @@ window.CALENDAR_EVENTS = [
     "day": 31,
     "month": 10,
     "year": null,
-    "age": 37,
+    "age": 40,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Uzui Tengen. Cumple 37 años.",
+    "note": "Cumpleaños de Uzui Tengen.",
     "link": "",
     "priority": "normal"
   },
@@ -2365,11 +2406,11 @@ window.CALENDAR_EVENTS = [
     "day": 27,
     "month": 12,
     "year": null,
-    "age": 15,
+    "age": 19,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Rin Drayton. Cumple 15 años.",
+    "note": "Cumpleaños de Rin Drayton.",
     "link": "",
     "priority": "normal"
   },
@@ -2379,11 +2420,11 @@ window.CALENDAR_EVENTS = [
     "day": 25,
     "month": 10,
     "year": null,
-    "age": 30,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Eula Lawrence. Cumple 30 años.",
+    "note": "Cumpleaños de Eula Lawrence.",
     "link": "",
     "priority": "normal"
   },
@@ -2393,11 +2434,11 @@ window.CALENDAR_EVENTS = [
     "day": 16,
     "month": 10,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Eijiro Kirishima. Cumple 28 años.",
+    "note": "Cumpleaños de Eijiro Kirishima.",
     "link": "",
     "priority": "normal"
   },
@@ -2407,11 +2448,11 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 9,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Momo Yaoyorozu. Cumple 28 años.",
+    "note": "Cumpleaños de Momo Yaoyorozu.",
     "link": "",
     "priority": "normal"
   },
@@ -2421,11 +2462,11 @@ window.CALENDAR_EVENTS = [
     "day": 16,
     "month": 6,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Toru Hagakure. Cumple 28 años.",
+    "note": "Cumpleaños de Toru Hagakure.",
     "link": "",
     "priority": "normal"
   },
@@ -2435,11 +2476,11 @@ window.CALENDAR_EVENTS = [
     "day": 7,
     "month": 8,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Himiko Toga. Cumple 28 años.",
+    "note": "Cumpleaños de Himiko Toga.",
     "link": "",
     "priority": "normal"
   },
@@ -2449,11 +2490,11 @@ window.CALENDAR_EVENTS = [
     "day": 26,
     "month": 8,
     "year": null,
-    "age": 31,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Gilthunder Rainford. Cumple 31 años.",
+    "note": "Cumpleaños de Gilthunder Rainford.",
     "link": "",
     "priority": "normal"
   },
@@ -2466,9 +2507,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Ryomen.",
+    "note": "Cumpleaños de Ryomen Sukuna.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 1979
   },
   {
     "id": "calendar-187",
@@ -2479,9 +2521,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Derieri.",
+    "note": "Cumpleaños de Derieri Sukuna.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 2329
   },
   {
     "id": "calendar-188",
@@ -2489,13 +2532,16 @@ window.CALENDAR_EVENTS = [
     "day": 14,
     "month": 1,
     "year": null,
-    "age": 27,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Colombina Hiposelenia. Cumple 27 años.",
+    "note": "Cumpleaños de Colombina Hiposelenia.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Colombina"
+    ]
   },
   {
     "id": "calendar-189",
@@ -2503,11 +2549,11 @@ window.CALENDAR_EVENTS = [
     "day": 18,
     "month": 1,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Moe Kamiji. Cumple 28 años.",
+    "note": "Cumpleaños de Moe Kamiji.",
     "link": "",
     "priority": "normal"
   },
@@ -2517,11 +2563,11 @@ window.CALENDAR_EVENTS = [
     "day": 13,
     "month": 2,
     "year": null,
-    "age": 15,
+    "age": 18,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Yao Guang. Cumple 15 años.",
+    "note": "Cumpleaños de Yao Guang.",
     "link": "",
     "priority": "normal"
   },
@@ -2531,11 +2577,11 @@ window.CALENDAR_EVENTS = [
     "day": 29,
     "month": 10,
     "year": null,
-    "age": 30,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kaedehara Kazuha. Cumple 30 años.",
+    "note": "Cumpleaños de Kaedehara Kazuha.",
     "link": "",
     "priority": "normal"
   },
@@ -2548,9 +2594,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Mereoleona.",
+    "note": "Cumpleaños de Mereoleona Vermillion.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 1706
   },
   {
     "id": "calendar-193",
@@ -2561,9 +2608,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Motoko.",
+    "note": "Cumpleaños de Motoko Kusanagi.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 33
   },
   {
     "id": "calendar-194",
@@ -2574,9 +2622,11 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kurumi.",
+    "note": "Cumpleaños de Kurumi Tokisaki.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 60,
+    "age": 25
   },
   {
     "id": "calendar-195",
@@ -2589,7 +2639,11 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de 9S.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "9S"
+    ],
+    "age": null
   },
   {
     "id": "calendar-196",
@@ -2602,7 +2656,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Beelzebub.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-197",
@@ -2610,13 +2665,14 @@ window.CALENDAR_EVENTS = [
     "day": 24,
     "month": 12,
     "year": null,
-    "age": 29,
+    "age": 34,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Exusiai. Cumple 29 años.",
+    "note": "Cumpleaños de Exusiai.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": null
   },
   {
     "id": "calendar-198",
@@ -2624,11 +2680,11 @@ window.CALENDAR_EVENTS = [
     "day": 16,
     "month": 3,
     "year": null,
-    "age": 28,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Law Vireon. Cumple 28 años.",
+    "note": "Cumpleaños de Law Vireon.",
     "link": "",
     "priority": "normal"
   },
@@ -2638,27 +2694,30 @@ window.CALENDAR_EVENTS = [
     "day": 25,
     "month": 3,
     "year": null,
-    "age": 27,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Shionne Imeris. Cumple 27 años.",
+    "note": "Cumpleaños de Shionne Imeris.",
     "link": "",
     "priority": "normal"
   },
   {
     "id": "calendar-200",
-    "title": "Tokishikko Dannar",
+    "title": "Tokishikko Dana",
     "day": 18,
     "month": 4,
     "year": null,
-    "age": 26,
+    "age": 31,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Tokishikko Dannar. Cumple 26 años.",
+    "note": "Cumpleaños de Tokishikko Dana.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Tokishikko Dannar"
+    ]
   },
   {
     "id": "calendar-201",
@@ -2666,11 +2725,11 @@ window.CALENDAR_EVENTS = [
     "day": 3,
     "month": 3,
     "year": null,
-    "age": 33,
+    "age": 38,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Ares Kane. Cumple 33 años.",
+    "note": "Cumpleaños de Ares Kane.",
     "link": "",
     "priority": "normal"
   },
@@ -2683,9 +2742,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Add.",
+    "note": "Cumpleaños de Addvok Vileborne.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-203",
@@ -2693,11 +2753,11 @@ window.CALENDAR_EVENTS = [
     "day": 30,
     "month": 7,
     "year": null,
-    "age": 25,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Mina Ashido. Cumple 25 años.",
+    "note": "Cumpleaños de Mina Ashido.",
     "link": "",
     "priority": "normal"
   },
@@ -2710,9 +2770,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de W.",
+    "note": "Cumpleaños de Wiš'adel Kal'zen.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-205",
@@ -2720,27 +2781,31 @@ window.CALENDAR_EVENTS = [
     "day": 28,
     "month": 7,
     "year": null,
-    "age": 27,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Simon Drayton. Cumple 27 años.",
+    "note": "Cumpleaños de Simon Drayton.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 34
   },
   {
     "id": "calendar-206",
-    "title": "Magilou Maivyn",
+    "title": "Magilou Mayvin",
     "day": 1,
     "month": 4,
     "year": null,
-    "age": 33,
+    "age": 38,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Magilou Maivyn. Cumple 33 años.",
+    "note": "Cumpleaños de Magilou Mayvin.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Magilou Maivyn"
+    ]
   },
   {
     "id": "calendar-207",
@@ -2748,11 +2813,11 @@ window.CALENDAR_EVENTS = [
     "day": 22,
     "month": 9,
     "year": null,
-    "age": 27,
+    "age": 32,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Velvet Crowe. Cumple 27 años.",
+    "note": "Cumpleaños de Velvet Crowe.",
     "link": "",
     "priority": "normal"
   },
@@ -2762,13 +2827,16 @@ window.CALENDAR_EVENTS = [
     "day": 11,
     "month": 11,
     "year": null,
-    "age": 28,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Crownslayer. Cumple 28 años.",
+    "note": "Cumpleaños de Crownslayer (Lyudmila Ilinichna).",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Crownslayer (Lyudmila Ilinichna)"
+    ]
   },
   {
     "id": "calendar-209",
@@ -2776,11 +2844,11 @@ window.CALENDAR_EVENTS = [
     "day": 2,
     "month": 12,
     "year": null,
-    "age": 26,
+    "age": 31,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Yelena Vetrova. Cumple 26 años.",
+    "note": "Cumpleaños de Yelena Vetrova.",
     "link": "",
     "priority": "normal"
   },
@@ -2793,9 +2861,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Gerson.",
+    "note": "Cumpleaños de Gerson Boom.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-211",
@@ -2803,27 +2872,33 @@ window.CALENDAR_EVENTS = [
     "day": 28,
     "month": 12,
     "year": null,
-    "age": 30,
+    "age": 35,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Hawks. Cumple 30 años.",
+    "note": "Cumpleaños de Hawks (Keigo Takami).",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Hawks (Keigo Takami)"
+    ]
   },
   {
     "id": "calendar-212",
-    "title": "Aya Tademaru",
+    "title": "Aya Midori",
     "day": 22,
     "month": 11,
     "year": null,
-    "age": 12,
+    "age": 18,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Aya Tademaru. Cumple 12 años.",
+    "note": "Cumpleaños de Aya Midori.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Aya Tademaru"
+    ]
   },
   {
     "id": "calendar-213",
@@ -2831,27 +2906,30 @@ window.CALENDAR_EVENTS = [
     "day": 17,
     "month": 10,
     "year": null,
-    "age": 24,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Rias Gremory. Cumple 24 años.",
+    "note": "Cumpleaños de Rias Gremory.",
     "link": "",
     "priority": "normal"
   },
   {
     "id": "calendar-214",
-    "title": "Koneko Tojo",
+    "title": "Koneko Toujou",
     "day": 3,
     "month": 5,
     "year": null,
-    "age": 19,
+    "age": 24,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Koneko Tojo. Cumple 19 años.",
+    "note": "Cumpleaños de Koneko Toujou.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Koneko Tojo"
+    ]
   },
   {
     "id": "calendar-215",
@@ -2859,11 +2937,11 @@ window.CALENDAR_EVENTS = [
     "day": 6,
     "month": 12,
     "year": null,
-    "age": 22,
+    "age": 27,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Asia Argento. Cumple 22 años.",
+    "note": "Cumpleaños de Asia Argento.",
     "link": "",
     "priority": "normal"
   },
@@ -2873,11 +2951,11 @@ window.CALENDAR_EVENTS = [
     "day": 30,
     "month": 6,
     "year": null,
-    "age": 24,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Yuuto Kiba. Cumple 24 años.",
+    "note": "Cumpleaños de Yuuto Kiba.",
     "link": "",
     "priority": "normal"
   },
@@ -2887,11 +2965,11 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 5,
     "year": null,
-    "age": 21,
+    "age": 26,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Gasper Vladi. Cumple 21 años.",
+    "note": "Cumpleaños de Gasper Vladi.",
     "link": "",
     "priority": "normal"
   },
@@ -2901,11 +2979,11 @@ window.CALENDAR_EVENTS = [
     "day": 10,
     "month": 10,
     "year": null,
-    "age": 28,
+    "age": 33,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Undyne. Cumple 28 años.",
+    "note": "Cumpleaños de Undyne.",
     "link": "",
     "priority": "normal"
   },
@@ -2918,9 +2996,13 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Adalet.",
+    "note": "Cumpleaños de Adalet (Justicia).",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Adalet (Justicia)"
+    ],
+    "age": null
   },
   {
     "id": "calendar-220",
@@ -2931,9 +3013,13 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Sentencia.",
+    "note": "Cumpleaños de Urtiel (Sentencia).",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Urtiel (Sentencia)"
+    ],
+    "age": null
   },
   {
     "id": "calendar-221",
@@ -2941,11 +3027,11 @@ window.CALENDAR_EVENTS = [
     "day": 21,
     "month": 8,
     "year": null,
-    "age": 30,
+    "age": null,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Rokurou Rangetsu. Cumple 30 años.",
+    "note": "Cumpleaños de Rokurou Rangetsu.",
     "link": "",
     "priority": "normal"
   },
@@ -2968,11 +3054,11 @@ window.CALENDAR_EVENTS = [
     "day": 27,
     "month": 1,
     "year": null,
-    "age": 32,
+    "age": 37,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Hugo Vega. Cumple 32 años.",
+    "note": "Cumpleaños de Hugo Vega.",
     "link": "",
     "priority": "normal"
   },
@@ -2982,11 +3068,11 @@ window.CALENDAR_EVENTS = [
     "day": 1,
     "month": 7,
     "year": null,
-    "age": 25,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Hitoshi Shinso. Cumple 25 años.",
+    "note": "Cumpleaños de Hitoshi Shinso.",
     "link": "",
     "priority": "normal"
   },
@@ -2996,11 +3082,11 @@ window.CALENDAR_EVENTS = [
     "day": 3,
     "month": 1,
     "year": null,
-    "age": 26,
+    "age": 31,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Keigo Magami. Cumple 26 años.",
+    "note": "Cumpleaños de Keigo Magami.",
     "link": "",
     "priority": "normal"
   },
@@ -3010,11 +3096,11 @@ window.CALENDAR_EVENTS = [
     "day": 5,
     "month": 8,
     "year": null,
-    "age": 46,
+    "age": 51,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Grillby Kamiji. Cumple 46 años.",
+    "note": "Cumpleaños de Grillby Kamiji.",
     "link": "",
     "priority": "normal"
   },
@@ -3024,11 +3110,11 @@ window.CALENDAR_EVENTS = [
     "day": 18,
     "month": 10,
     "year": null,
-    "age": 9,
+    "age": 14,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Glorio Daimo. Cumple 9 años.",
+    "note": "Cumpleaños de Glorio Daimo.",
     "link": "",
     "priority": "normal"
   },
@@ -3038,11 +3124,11 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 8,
     "year": null,
-    "age": 8,
+    "age": 11,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kiriya Azkaban. Cumple 8 años.",
+    "note": "Cumpleaños de Kiriya Azkaban.",
     "link": "",
     "priority": "normal"
   },
@@ -3052,11 +3138,11 @@ window.CALENDAR_EVENTS = [
     "day": 15,
     "month": 6,
     "year": null,
-    "age": 5,
+    "age": 10,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kanabe Tsukue. Cumple 5 años.",
+    "note": "Cumpleaños de Kanabe Tsukue.",
     "link": "",
     "priority": "normal"
   },
@@ -3066,11 +3152,11 @@ window.CALENDAR_EVENTS = [
     "day": 27,
     "month": 8,
     "year": null,
-    "age": 6,
+    "age": 11,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Utena Vileborne. Cumple 6 años.",
+    "note": "Cumpleaños de Utena Vileborne.",
     "link": "",
     "priority": "normal"
   },
@@ -3098,7 +3184,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Kamin.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-233",
@@ -3106,11 +3193,11 @@ window.CALENDAR_EVENTS = [
     "day": 3,
     "month": 5,
     "year": null,
-    "age": 23,
+    "age": 28,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Marl Barrock. Cumple 23 años.",
+    "note": "Cumpleaños de Marl Barrock.",
     "link": "",
     "priority": "normal"
   },
@@ -3874,11 +3961,11 @@ window.CALENDAR_EVENTS = [
     "day": 4,
     "month": 12,
     "year": null,
-    "age": 6,
+    "age": 12,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Hermes Kane. Cumple 6 años.",
+    "note": "Cumpleaños de Hermes Kane.",
     "link": "",
     "priority": "normal"
   },
@@ -3888,11 +3975,11 @@ window.CALENDAR_EVENTS = [
     "day": 12,
     "month": 3,
     "year": null,
-    "age": 30,
+    "age": 35,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Royd Wattson. Cumple 30 años.",
+    "note": "Cumpleaños de Royd Wattson.",
     "link": "",
     "priority": "normal"
   },
@@ -3902,11 +3989,11 @@ window.CALENDAR_EVENTS = [
     "day": 12,
     "month": 10,
     "year": null,
-    "age": 25,
+    "age": 27,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Agoti Kamiji. Cumple 25 años.",
+    "note": "Cumpleaños de Agoti Kamiji.",
     "link": "",
     "priority": "normal"
   },
@@ -3916,13 +4003,16 @@ window.CALENDAR_EVENTS = [
     "day": 11,
     "month": 6,
     "year": null,
-    "age": 6,
+    "age": 9,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kiawa Martínez. Cumple 6 años.",
+    "note": "Cumpleaños de Kiawa Martínez Tokisaki.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Kiawa Martínez Tokisaki"
+    ]
   },
   {
     "id": "calendar-296",
@@ -3995,11 +4085,11 @@ window.CALENDAR_EVENTS = [
     "day": 5,
     "month": 8,
     "year": null,
-    "age": 49,
+    "age": 52,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Solazar Kamiji. Cumple 49 años.",
+    "note": "Cumpleaños de Solazar Kamiji.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4009,13 +4099,14 @@ window.CALENDAR_EVENTS = [
     "day": 30,
     "month": 12,
     "year": null,
-    "age": 30,
+    "age": 26,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Takiishi Chika. Cumple 30 años.",
+    "note": "Cumpleaños de Takiishi Chika.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 36
   },
   {
     "id": "calendar-power-hiro-yamada",
@@ -4023,13 +4114,14 @@ window.CALENDAR_EVENTS = [
     "day": 25,
     "month": 9,
     "year": null,
-    "age": 26,
+    "age": 20,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Hiro Yamada. Cumple 26 años.",
+    "note": "Cumpleaños de Hiro Yamada.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 30
   },
   {
     "id": "calendar-power-sage",
@@ -4041,7 +4133,7 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de S.A.G.E. Edad por confirmar.",
+    "note": "Cumpleaños de S.A.G.E..",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4055,7 +4147,7 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Aqua Flower. Edad por confirmar.",
+    "note": "Cumpleaños de Aqua Flower.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4065,11 +4157,11 @@ window.CALENDAR_EVENTS = [
     "day": 6,
     "month": 10,
     "year": null,
-    "age": 29,
+    "age": 31,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Kuroka Toujou. Cumple 29 años.",
+    "note": "Cumpleaños de Kuroka Toujou.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4079,11 +4171,11 @@ window.CALENDAR_EVENTS = [
     "day": 12,
     "month": 2,
     "year": null,
-    "age": 17,
+    "age": 19,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Shiki Silverfang, también conocido como Shiki Kugomaru. Cumple 17 años.",
+    "note": "Cumpleaños de Shiki Silverfang, también conocido como Shiki Kugomaru.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4096,10 +4188,10 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Thalia Kane. Cumple 6 años.",
+    "note": "Cumpleaños de Thalia Kane.",
     "link": "poder.html",
     "priority": "normal",
-    "age": 6
+    "age": 9
   },
   {
     "id": "calendar-power-nene-himekawa",
@@ -4107,11 +4199,11 @@ window.CALENDAR_EVENTS = [
     "day": 7,
     "month": 4,
     "year": null,
-    "age": 26,
+    "age": 28,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Nene Himekawa. Cumple 26 años.",
+    "note": "Cumpleaños de Nene Himekawa.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4121,11 +4213,11 @@ window.CALENDAR_EVENTS = [
     "day": 18,
     "month": 8,
     "year": null,
-    "age": 3,
+    "age": 5,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Fujimaru Vireon. Cumple 3 años.",
+    "note": "Cumpleaños de Fujimaru Vireon.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4135,11 +4227,11 @@ window.CALENDAR_EVENTS = [
     "day": 1,
     "month": 3,
     "year": null,
-    "age": 6,
+    "age": 8,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Fohl Tengen. Cumple 6 años.",
+    "note": "Cumpleaños de Fohl Tengen.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4149,27 +4241,30 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 11,
     "year": null,
-    "age": 4,
+    "age": 7,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Luna Zaoldyeck. Cumple 4 años.",
+    "note": "Cumpleaños de Luna Zaoldyeck.",
     "link": "poder.html",
     "priority": "normal"
   },
   {
     "id": "calendar-power-tooshiroo-todoroki",
-    "title": "Tooshiroo Todoroki",
+    "title": "Toshiro Todoroki",
     "day": 20,
     "month": 12,
     "year": null,
-    "age": 3,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Tooshiroo Todoroki. Cumple 3 años.",
+    "note": "Cumpleaños de Toshiro Todoroki.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Tooshiroo Todoroki"
+    ]
   },
   {
     "id": "calendar-power-ibuki-ryugu",
@@ -4177,11 +4272,11 @@ window.CALENDAR_EVENTS = [
     "day": 4,
     "month": 9,
     "year": null,
-    "age": 6,
+    "age": 9,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Ibuki Ryugu. Cumple 6 años.",
+    "note": "Cumpleaños de Ibuki Ryugu.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4191,11 +4286,11 @@ window.CALENDAR_EVENTS = [
     "day": 10,
     "month": 1,
     "year": null,
-    "age": 20,
+    "age": 22,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Cid Kagenou. Cumple 20 años.",
+    "note": "Cumpleaños de Cid Kagenou.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4205,13 +4300,14 @@ window.CALENDAR_EVENTS = [
     "day": 20,
     "month": 1,
     "year": null,
-    "age": 21,
+    "age": 23,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Maki Zen'in. Cumple 21 años.",
+    "note": "Cumpleaños de Maki Zen'in.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 33
   },
   {
     "id": "calendar-power-shinmon-benimaru",
@@ -4219,13 +4315,14 @@ window.CALENDAR_EVENTS = [
     "day": 20,
     "month": 2,
     "year": null,
-    "age": 28,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Shinmon Benimaru. Cumple 28 años.",
+    "note": "Cumpleaños de Shinmon Benimaru.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 40
   },
   {
     "id": "calendar-power-ignia-kagutsuchi",
@@ -4233,13 +4330,14 @@ window.CALENDAR_EVENTS = [
     "day": 4,
     "month": 4,
     "year": null,
-    "age": 20,
+    "age": 22,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Ignia Kagutsuchi. Cumple 20 años.",
+    "note": "Cumpleaños de Ignia Kagutsuchi.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 29
   },
   {
     "id": "calendar-power-inca-kasugatani",
@@ -4247,13 +4345,14 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 11,
     "year": null,
-    "age": 24,
+    "age": 26,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Inca Kasugatani. Cumple 24 años.",
+    "note": "Cumpleaños de Inca Kasugatani.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 36
   },
   {
     "id": "calendar-power-yidhari-murphy",
@@ -4261,13 +4360,14 @@ window.CALENDAR_EVENTS = [
     "day": 19,
     "month": 3,
     "year": null,
-    "age": 22,
+    "age": 24,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Yidhari Murphy. Cumple 22 años.",
+    "note": "Cumpleaños de Yidhari Murphy.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 34
   },
   {
     "id": "calendar-power-haumea",
@@ -4275,13 +4375,14 @@ window.CALENDAR_EVENTS = [
     "day": 18,
     "month": 2,
     "year": null,
-    "age": 21,
+    "age": 23,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Haumea. Cumple 21 años.",
+    "note": "Cumpleaños de Haumea.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 33
   },
   {
     "id": "calendar-power-nyxara-moonfang",
@@ -4289,11 +4390,11 @@ window.CALENDAR_EVENTS = [
     "day": 6,
     "month": 10,
     "year": null,
-    "age": 26,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Nyxara Moonfang. Cumple 26 años.",
+    "note": "Cumpleaños de Nyxara Moonfang.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4303,11 +4404,11 @@ window.CALENDAR_EVENTS = [
     "day": 7,
     "month": 7,
     "year": null,
-    "age": 23,
+    "age": 25,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Naga Moonfang. Cumple 23 años.",
+    "note": "Cumpleaños de Naga Moonfang.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4321,7 +4422,7 @@ window.CALENDAR_EVENTS = [
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Pink Flower. Edad por confirmar.",
+    "note": "Cumpleaños de Pink Flower.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4331,11 +4432,11 @@ window.CALENDAR_EVENTS = [
     "day": 19,
     "month": 7,
     "year": null,
-    "age": 25,
+    "age": 27,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Zeref Dragneel. Cumple 25 años.",
+    "note": "Cumpleaños de Zeref Dragneel.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4345,11 +4446,11 @@ window.CALENDAR_EVENTS = [
     "day": 22,
     "month": 8,
     "year": null,
-    "age": 27,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Engine. Cumple 27 años.",
+    "note": "Cumpleaños de Engine.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4359,11 +4460,11 @@ window.CALENDAR_EVENTS = [
     "day": 11,
     "month": 10,
     "year": null,
-    "age": 25,
+    "age": 28,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Yuzuriha. Cumple 25 años.",
+    "note": "Cumpleaños de Yuzuriha.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4373,11 +4474,11 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 7,
     "year": null,
-    "age": 24,
+    "age": 26,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Fu Yun. Cumple 24 años.",
+    "note": "Cumpleaños de Fu Yun.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4387,11 +4488,11 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 9,
     "year": null,
-    "age": 27,
+    "age": 30,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Aoi Todou. Cumple 27 años.",
+    "note": "Cumpleaños de Aoi Todou.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4401,11 +4502,11 @@ window.CALENDAR_EVENTS = [
     "day": 19,
     "month": 7,
     "year": null,
-    "age": 23,
+    "age": 25,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Gabby. Cumple 23 años.",
+    "note": "Cumpleaños de Gabby.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4415,11 +4516,11 @@ window.CALENDAR_EVENTS = [
     "day": 3,
     "month": 3,
     "year": null,
-    "age": 27,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Ogun Montgomery. Cumple 27 años.",
+    "note": "Cumpleaños de Ogun Montgomery.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4429,11 +4530,11 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 8,
     "year": null,
-    "age": 3,
+    "age": 5,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Astharot Vileborne. Cumple 3 años.",
+    "note": "Cumpleaños de Astharot Vileborne.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4443,11 +4544,11 @@ window.CALENDAR_EVENTS = [
     "day": 30,
     "month": 6,
     "year": null,
-    "age": 4,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Iko McArthur. Cumple 4 años.",
+    "note": "Cumpleaños de Iko McArthur.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4457,11 +4558,11 @@ window.CALENDAR_EVENTS = [
     "day": 15,
     "month": 4,
     "year": null,
-    "age": 4,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Sirius Rainford. Cumple 4 años.",
+    "note": "Cumpleaños de Sirius Rainford.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4471,11 +4572,11 @@ window.CALENDAR_EVENTS = [
     "day": 1,
     "month": 10,
     "year": null,
-    "age": 3,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Reid Magami. Cumple 3 años.",
+    "note": "Cumpleaños de Reid Magami.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4485,11 +4586,11 @@ window.CALENDAR_EVENTS = [
     "day": 1,
     "month": 1,
     "year": null,
-    "age": 4,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Ellen Tsukue. Cumple 4 años.",
+    "note": "Cumpleaños de Ellen Tsukue.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4499,11 +4600,11 @@ window.CALENDAR_EVENTS = [
     "day": 16,
     "month": 1,
     "year": null,
-    "age": 4,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Lapis Ryugu. Cumple 4 años.",
+    "note": "Cumpleaños de Lapis Ryugu.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4513,11 +4614,11 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 4,
     "year": null,
-    "age": 4,
+    "age": 3,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Lilith Sukuna. Cumple 4 años.",
+    "note": "Cumpleaños de Lilith Sukuna.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4527,11 +4628,11 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 8,
     "year": null,
-    "age": 3,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Milim Kane. Cumple 3 años.",
+    "note": "Cumpleaños de Milim Kane.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4541,13 +4642,16 @@ window.CALENDAR_EVENTS = [
     "day": 13,
     "month": 8,
     "year": null,
-    "age": 3,
+    "age": 5,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Leo Mikado. Cumple 3 años.",
+    "note": "Cumpleaños de Leonardo Mikado.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Leonardo Mikado"
+    ]
   },
   {
     "id": "calendar-power-joryuu-kane",
@@ -4555,11 +4659,11 @@ window.CALENDAR_EVENTS = [
     "day": 9,
     "month": 8,
     "year": null,
-    "age": 3,
+    "age": 5,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Joryuu Kane. Cumple 3 años.",
+    "note": "Cumpleaños de Joryuu Kane.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4569,11 +4673,11 @@ window.CALENDAR_EVENTS = [
     "day": 10,
     "month": 12,
     "year": null,
-    "age": 3,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Chun Aethereon. Cumple 3 años.",
+    "note": "Cumpleaños de Chun Aethereon.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4583,27 +4687,30 @@ window.CALENDAR_EVENTS = [
     "day": 5,
     "month": 8,
     "year": null,
-    "age": 3,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Diana Kane. Cumple 3 años.",
+    "note": "Cumpleaños de Diana Kane.",
     "link": "poder.html",
     "priority": "normal"
   },
   {
     "id": "calendar-power-miverva-kane",
-    "title": "Miverva Kane",
+    "title": "Minerva Kane",
     "day": 17,
     "month": 4,
     "year": null,
-    "age": 4,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Miverva Kane. Cumple 4 años.",
+    "note": "Cumpleaños de Minerva Kane.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Miverva Kane"
+    ]
   },
   {
     "id": "calendar-power-tenka-shinso",
@@ -4611,11 +4718,11 @@ window.CALENDAR_EVENTS = [
     "day": 1,
     "month": 10,
     "year": null,
-    "age": 3,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Tenka Shinso. Cumple 3 años.",
+    "note": "Cumpleaños de Tenka Shinso.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4625,13 +4732,16 @@ window.CALENDAR_EVENTS = [
     "day": 7,
     "month": 1,
     "year": null,
-    "age": 4,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Charlotte Grinberryall. Cumple 4 años.",
+    "note": "Cumpleaños de Charlotte Grinberryall.",
     "link": "poder.html",
-    "priority": "normal"
+    "priority": "normal",
+    "aliases": [
+      "Charlotte Grinberryal"
+    ]
   },
   {
     "id": "calendar-power-toge",
@@ -4639,11 +4749,11 @@ window.CALENDAR_EVENTS = [
     "day": 23,
     "month": 10,
     "year": null,
-    "age": 20,
+    "age": 19,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Toge. Cumple 20 años.",
+    "note": "Cumpleaños de Toge.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4653,11 +4763,11 @@ window.CALENDAR_EVENTS = [
     "day": 21,
     "month": 7,
     "year": null,
-    "age": 24,
+    "age": 29,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Akeno Himejima. Cumple 24 años.",
+    "note": "Cumpleaños de Akeno Himejima.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4667,11 +4777,11 @@ window.CALENDAR_EVENTS = [
     "day": 31,
     "month": 10,
     "year": null,
-    "age": 3,
+    "age": 6,
     "time": "",
     "type": "birthday",
     "universe": "dragonball",
-    "note": "Cumpleaños de Fadia Shinso. Cumple 3 años.",
+    "note": "Cumpleaños de Fadia Shinso.",
     "link": "poder.html",
     "priority": "normal"
   },
@@ -4686,7 +4796,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Dahlia Chika.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 1
   },
   {
     "id": "calendar-db-herakane",
@@ -4699,7 +4810,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Hera Kane.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 9
   },
   {
     "id": "calendar-db-geckojaycepatiract",
@@ -4712,7 +4824,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Gecko / Jayce Patiract.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 18
   },
   {
     "id": "calendar-db-vendetta",
@@ -4725,7 +4838,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Vendetta.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 24
   },
   {
     "id": "calendar-db-tether",
@@ -4738,7 +4852,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Tether.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 28
   },
   {
     "id": "calendar-db-arlecchino",
@@ -4751,7 +4866,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Arlecchino.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 27
   },
   {
     "id": "calendar-db-nanook",
@@ -4764,7 +4880,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Nanook.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 128
   },
   {
     "id": "calendar-db-yelan",
@@ -4777,7 +4894,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Yelan.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 35
   },
   {
     "id": "calendar-db-janedoe",
@@ -4790,7 +4908,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Jane Doe.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 22
   },
   {
     "id": "calendar-db-zhuoyazoya",
@@ -4803,7 +4922,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Zhuo Ya (Zoya).",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 48
   },
   {
     "id": "calendar-db-isabellaosa",
@@ -4816,7 +4936,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Isabella Osa.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 28
   },
   {
     "id": "calendar-db-indivilia",
@@ -4829,7 +4950,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Indivilia.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 30
   },
   {
     "id": "calendar-db-adellaile",
@@ -4842,7 +4964,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Adellaile.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 6
   },
   {
     "id": "calendar-db-ciphertengen",
@@ -4855,7 +4978,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Cipher Tengen.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 6
   },
   {
     "id": "calendar-db-luketatakai",
@@ -4868,7 +4992,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Luke Tatakai.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 58
   },
   {
     "id": "calendar-db-meiboyle",
@@ -4881,7 +5006,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Mei Boyle.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 6
   },
   {
     "id": "calendar-db-yorozukanamori",
@@ -4894,7 +5020,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Yorozu Kanamori.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 60
   },
   {
     "id": "calendar-db-yorha12bsdanyaruins",
@@ -4907,7 +5034,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de YoRHa 12-BS / Danya Ruins.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 2318
   },
   {
     "id": "calendar-db-ochakouraraka",
@@ -4920,7 +5048,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Ochako Uraraka.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 9
   },
   {
     "id": "calendar-db-ultraxaigami",
@@ -4933,7 +5062,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Ultrax / Aigami.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 21
   },
   {
     "id": "calendar-db-jegaltaek",
@@ -4946,7 +5076,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Jegal Taek.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 21
   },
   {
     "id": "calendar-db-goetia",
@@ -4959,7 +5090,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Goetia.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 40
   },
   {
     "id": "calendar-db-kaldea",
@@ -4972,7 +5104,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Kaldea.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 28
   },
   {
     "id": "calendar-db-luckvoltia",
@@ -4985,7 +5118,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Luck Voltia.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 28
   },
   {
     "id": "calendar-db-sharrkhanmagi",
@@ -4998,7 +5132,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Sharrkhan Magi.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 22
   },
   {
     "id": "calendar-db-ein",
@@ -5011,7 +5146,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Ein.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 25
   },
   {
     "id": "calendar-db-millicassochiku",
@@ -5024,7 +5160,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Millicas Sochiku.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 7
   },
   {
     "id": "calendar-db-wolfsilverfang",
@@ -5037,7 +5174,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Wolf Silverfang.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 6
   },
   {
     "id": "calendar-db-shikkidrayton",
@@ -5050,7 +5188,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Shikki Drayton.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": 7
   },
   {
     "id": "calendar-db-pandoravalzareth",
@@ -5063,7 +5202,8 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Pandora Valzareth.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "age": null
   },
   {
     "id": "calendar-db-amandaoneill",
@@ -5076,7 +5216,9 @@ window.CALENDAR_EVENTS = [
     "universe": "dragonball",
     "note": "Cumpleaños de Amanda O'Neill.",
     "link": "",
-    "priority": "normal"
+    "priority": "normal",
+    "mentalAge": 33,
+    "age": 23
   },
   {
     "id": "calendar-db-naramidori",
@@ -5088,6 +5230,415 @@ window.CALENDAR_EVENTS = [
     "type": "birthday",
     "universe": "dragonball",
     "note": "Cumpleaños de Nara Midori.",
+    "link": "",
+    "priority": "normal",
+    "mentalAge": 30,
+    "age": 30
+  },
+  {
+    "id": "calendar-db-sweetheart",
+    "title": "Sweetheart",
+    "day": 14,
+    "month": 2,
+    "year": null,
+    "age": null,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Sweetheart.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-betenoire",
+    "title": "Bête Noire",
+    "day": 13,
+    "month": 3,
+    "year": null,
+    "age": 18,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Bête Noire.",
+    "link": "",
+    "priority": "normal",
+    "mentalAge": null
+  },
+  {
+    "id": "calendar-db-capellaemeradalugnica",
+    "title": "Capella Emerada Lugnica",
+    "day": 13,
+    "month": 4,
+    "year": null,
+    "age": 25,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Capella Emerada Lugnica.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-dicearisugawa",
+    "title": "Dice Arisugawa",
+    "day": 17,
+    "month": 3,
+    "year": null,
+    "age": 22,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Dice Arisugawa.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-daybitsemvoid",
+    "title": "Daybit Semvoid",
+    "day": 8,
+    "month": 4,
+    "year": null,
+    "age": 23,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Daybit Semvoid.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-diablovolfir",
+    "title": "Diablo Volfir",
+    "day": 2,
+    "month": 11,
+    "year": null,
+    "age": 25,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Diablo Volfir.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-femmesoule",
+    "title": "Femme Soule",
+    "day": 15,
+    "month": 11,
+    "year": null,
+    "age": null,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Femme Soule.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-jaehwan",
+    "title": "Jaehwan",
+    "day": 16,
+    "month": 1,
+    "year": null,
+    "age": 29,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Jaehwan.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-heinesukuna",
+    "title": "Heine Sukuna",
+    "day": 6,
+    "month": 6,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Heine Sukuna.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-sakuravireon",
+    "title": "Sakura Vireon",
+    "day": 8,
+    "month": 4,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Sakura Vireon.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-laviazkaban",
+    "title": "Lavi Azkaban",
+    "day": 25,
+    "month": 12,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Lavi Azkaban.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-lilithvileborne",
+    "title": "Lilith Vileborne",
+    "day": 7,
+    "month": 7,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Lilith Vileborne.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-kirairainford",
+    "title": "Kirai Rainford",
+    "day": 17,
+    "month": 6,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Kirai Rainford.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-chronoaryugu",
+    "title": "Chronoa Ryugu",
+    "day": 14,
+    "month": 3,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Chronoa Ryugu.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-apolothorzeus",
+    "title": "Apolo Thorzeus",
+    "day": 9,
+    "month": 11,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Apolo Thorzeus.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-kukakuboyle",
+    "title": "Kukaku Boyle",
+    "day": 14,
+    "month": 5,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Kukaku Boyle.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-nezumiisilverfang",
+    "title": "Nezumii Silverfang",
+    "day": 7,
+    "month": 8,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Nezumii Silverfang.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-lamiajaegerjaquez",
+    "title": "Lamia Jaegerjaquez",
+    "day": 22,
+    "month": 1,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Lamia Jaegerjaquez.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-homarevega",
+    "title": "Homare Vega",
+    "day": 3,
+    "month": 11,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Homare Vega.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-suifengmagi",
+    "title": "Sui-Feng Magi",
+    "day": 5,
+    "month": 12,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Sui-Feng Magi.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-utatodoroki",
+    "title": "Uta Todoroki",
+    "day": 16,
+    "month": 4,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Uta Todoroki.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-kanadedrayton",
+    "title": "Kanade Drayton",
+    "day": 19,
+    "month": 6,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Kanade Drayton.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-yachiyotengen",
+    "title": "Yachiyo Tengen",
+    "day": 28,
+    "month": 9,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Yachiyo Tengen.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-mingshochiku",
+    "title": "Ming Shochiku",
+    "day": 11,
+    "month": 2,
+    "year": null,
+    "age": 3,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Ming Shochiku.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-taroumami",
+    "title": "Taro Umami",
+    "day": 16,
+    "month": 10,
+    "year": null,
+    "age": 9,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Taro Umami.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-markusperrenial",
+    "title": "Markus Perrenial",
+    "day": 3,
+    "month": 3,
+    "year": null,
+    "age": 9,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Markus Perrenial.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-ensopigma",
+    "title": "Enso Pigma",
+    "day": 18,
+    "month": 10,
+    "year": null,
+    "age": 9,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Enso Pigma.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-nemurisomnia",
+    "title": "Nemuri Somnia",
+    "day": 13,
+    "month": 3,
+    "year": null,
+    "age": 9,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Nemuri Somnia.",
+    "link": "",
+    "priority": "normal"
+  },
+  {
+    "id": "calendar-db-aerisgale",
+    "title": "Aeris Gale",
+    "day": 15,
+    "month": 6,
+    "year": null,
+    "age": 9,
+    "time": "",
+    "type": "birthday",
+    "universe": "dragonball",
+    "note": "Cumpleaños de Aeris Gale.",
     "link": "",
     "priority": "normal"
   }
